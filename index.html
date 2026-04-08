@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>MoneyGudetama</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Itim&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fffde7;
+    --surface: #fff9c4;
+    --surface2: #fff59d;
+    --border: #f9e04b;
+    --income: #43a047;
+    --expense: #e53935;
+    --accent: #f9a825;
+    --text: #4e3b00;
+    --text-muted: #9e8a3a;
+    --yellow: #fdd835;
+    --egg-white: #fffde7;
+    --egg-yolk: #fdd835;
+    --egg-shadow: #f9a825;
+    --card-bg: #fff;
+    --modal-bg: #fff;
+    --input-bg: #fffde7;
+    --nav-bg: #fff;
+    --header-text: #4e3b00;
+  }
+
+  /* DARK MODE */
+  body.dark-mode {
+    --bg: #1c1c1e;
+    --surface: #2c2c2e;
+    --surface2: #3a3a3c;
+    --border: #48484a;
+    --income: #30d158;
+    --expense: #ff453a;
+    --accent: #ffd60a;
+    --text: #f2f2f7;
+    --text-muted: #aeaeb2;
+    --yellow: #ffd60a;
+    --egg-white: #2c2c2e;
+    --egg-yolk: #ffd60a;
+    --egg-shadow: #c49a00;
+    --card-bg: #2c2c2e;
+    --modal-bg: #1c1c1e;
+    --input-bg: #3a3a3c;
+    --nav-bg: #1c1c1e;
+    --header-text: #f2f2f7;
+  }
+
+  body.dark-mode .login-box { background: #2c2c2e; border-color: #48484a; }
+  body.dark-mode .home-greeting-text h2 { color: #f2f2f7; }
+  body.dark-mode .home-greeting-text p { color: #aeaeb2; }
+  body.dark-mode .login-input { background: var(--input-bg); color: var(--text); border-color: var(--border); }
+  body.dark-mode .card { background: var(--card-bg); }
+  body.dark-mode .tx-item { background: var(--card-bg); }
+  body.dark-mode .form-card { background: var(--card-bg); }
+  body.dark-mode .form-control { background: var(--input-bg); color: var(--text); }
+  body.dark-mode .filter-month { background: var(--card-bg); color: var(--text); border-color: var(--border); }
+  body.dark-mode .chart-card { background: var(--card-bg); }
+  body.dark-mode .settings-card { background: var(--card-bg); }
+  body.dark-mode .home-balance-big { background: var(--card-bg); }
+  body.dark-mode .home-stat-card { background: var(--card-bg); }
+  body.dark-mode .quick-add-btn { background: var(--card-bg); }
+  body.dark-mode .spending-card { background: var(--card-bg); }
+  body.dark-mode .budget-input { background: var(--input-bg); color: var(--text); }
+  body.dark-mode .gas-url-input { background: var(--input-bg); color: var(--text); }
+  body.dark-mode .month-row { background: var(--card-bg); }
+  body.dark-mode .bottom-nav { background: var(--nav-bg); border-color: var(--border); }
+  body.dark-mode #sheet-bar { background: var(--surface); border-color: var(--border); }
+  body.dark-mode #sheet-id-input { background: var(--card-bg); color: var(--text); border-color: var(--border); }
+  body.dark-mode .qa-modal-box { background: var(--modal-bg); border-color: var(--border); }
+  body.dark-mode .qa-amount-wrap { background: var(--input-bg); border-color: var(--border); }
+  body.dark-mode .qa-amount-input { color: var(--text); }
+  body.dark-mode #edit-modal > div { background: var(--modal-bg) !important; }
+  body.dark-mode header { background: linear-gradient(135deg, #2c2c2e 0%, #1c1c1e 100%); border-bottom-color: #48484a; }
+  body.dark-mode .home-greeting { background: linear-gradient(135deg, #2c2c2e 0%, #3a3a3c 100%); border-color: #48484a; }
+  body.dark-mode .type-btn { background: var(--input-bg); color: var(--text-muted); border-color: var(--border); }
+  body.dark-mode .logo-text { color: var(--text); }
+  body.dark-mode .logo-sub { color: var(--text-muted); }
+  body.dark-mode .step-text code { background: var(--surface2); }
+  body.dark-mode .copy-script { background: var(--surface); }
+  body.dark-mode .budget-type-btn { background: var(--input-bg); color: var(--text-muted); }
+  body.dark-mode .budget-type-btn.active { background: var(--egg-yolk); color: #1c1c1e; }
+  body.dark-mode .btn-sheet-open { border-color: var(--income); color: var(--income); }
+  body.dark-mode .debt-card { background: var(--card-bg); border-color: var(--border); }
+  body.dark-mode .debt-form-card { background: var(--card-bg); }
+  body.dark-mode .debt-modal-box { background: var(--modal-bg); }
+  body.dark-mode .debt-summary-card { background: var(--card-bg); border-color: #7f3a28; box-shadow: 3px 3px 0px #7f3a28; }
+  body.dark-mode .btn-debt-edit { background: var(--surface2); border-color: var(--border); color: var(--text-muted); }
+  body.dark-mode .btn-debt-delete { background: rgba(255,69,58,.1); border-color: rgba(255,69,58,.3); }
+  body.dark-mode .btn-debt-pay { background: rgba(48,209,88,.1); border-color: var(--income); color: var(--income); }
+  body.dark-mode .debt-card-name { color: var(--text); }
+  body.dark-mode .debt-card-lender { color: var(--text-muted); }
+  body.dark-mode .debt-progress-labels { color: var(--text-muted); }
+  body.dark-mode .debt-progress-bar-bg { background: var(--surface2); }
+  body.dark-mode .debt-card-amount { color: var(--expense); }
+  body.dark-mode .debt-card.paid .debt-card-amount { color: var(--income); }
+  body.dark-mode .debt-status-badge.badge-active { background: rgba(255,69,58,.15); color: var(--expense); }
+  body.dark-mode .debt-status-badge.badge-paid { background: rgba(48,209,88,.15); color: var(--income); }
+  body.dark-mode .debt-meta-tag.debt-tag-due { background: rgba(255,69,58,.15); color: var(--expense); }
+  body.dark-mode .debt-meta-tag.debt-tag-ok { background: rgba(48,209,88,.12); color: var(--income); }
+  body.dark-mode .debt-meta-tag.debt-tag-rate { background: rgba(255,214,10,.12); color: var(--accent); }
+  body.dark-mode .debt-empty { color: var(--text-muted); }
+  body.dark-mode .debt-home-section-inner { background: var(--card-bg) !important; border-color: #7f3a28 !important; box-shadow: 2px 2px 0px #7f3a28 !important; }
+  body.dark-mode #home-debt-section .debt-home-row-box { background: var(--card-bg); border-color: #7f3a28; }
+  body.dark-mode select option { background: var(--card-bg); color: var(--text); }
+
+
+  /* HIDE BALANCE */
+  .balance-hidden { filter: blur(8px); user-select: none; transition: filter .3s; }
+  .hide-toggle-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 18px; padding: 4px 8px; border-radius: 8px;
+    color: var(--text-muted); transition: all .2s;
+    flex-shrink: 0;
+  }
+  .hide-toggle-btn:hover { background: rgba(0,0,0,.08); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 20% 20%, #fff9c4 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, #fff59d 0%, transparent 50%);
+    color: var(--text);
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    position: fixed;
+    width: 100%;
+  }
+  main {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 90px;
+    /* คำนวณความสูงจาก header + sheet-bar */
+    height: calc(100vh - 120px);
+  }
+  #login-screen {
+    position: fixed; inset: 0; z-index: 999;
+    background: linear-gradient(135deg, #fdd835 0%, #f9a825 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0;
+  }
+  .login-box {
+    background: #fff;
+    border: 2px solid var(--egg-shadow);
+    border-radius: 24px;
+    padding: 36px 32px;
+    width: 100%; max-width: 340px;
+    box-shadow: 5px 5px 0px var(--egg-shadow);
+    text-align: center;
+  }
+  .login-mascot { font-size: 64px; margin-bottom: 8px; animation: wobble 3s infinite ease-in-out; }
+  .login-title { font-family: 'Itim', cursive; font-size: 22px; color: var(--text); margin-bottom: 4px; }
+  .login-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .login-input-wrap { position: relative; margin-bottom: 16px; }
+  .login-input {
+    width: 100%; background: #fffde7;
+    border: 2px solid var(--border); border-radius: 12px;
+    padding: 12px 44px 12px 16px;
+    font-family: 'Sarabun', sans-serif; font-size: 16px;
+    color: var(--text); outline: none; letter-spacing: 2px;
+  }
+  .login-input:focus { border-color: var(--accent); background: #fff; }
+  .login-input::-ms-reveal,
+  .login-input::-ms-clear,
+  .login-input::-webkit-credentials-auto-fill-button {
+    display: none !important;
+  }
+  .login-eye {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; font-size: 18px; color: var(--text-muted);
+  }
+  .login-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--egg-yolk), var(--egg-shadow));
+    border: 2px solid var(--egg-shadow); border-radius: 12px;
+    padding: 12px; font-family: 'Itim', cursive;
+    font-size: 17px; font-weight: 700; cursor: pointer;
+    color: #4e3b00; box-shadow: 3px 3px 0px var(--egg-shadow);
+    transition: all .2s;
+  }
+  .login-btn:hover { transform: translateY(-1px); }
+  .login-err {
+    font-size: 13px; color: var(--expense);
+    margin-top: 10px; min-height: 20px; font-weight: 600;
+  }
+  .login-shake { animation: shake .4s ease; }
+  @keyframes shake {
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-8px); }
+    40%{ transform:translateX(8px); }
+    60%{ transform:translateX(-6px); }
+    80%{ transform:translateX(6px); }
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #fdd835 0%, #f9a825 100%);
+    border-bottom: 2px solid var(--egg-shadow);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(249,168,37,.3);
+  }
+  .logo { display:flex; align-items:center; gap:10px; }
+  .logo-icon {
+    width:42px; height:42px;
+    background: #fff9c4;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    border: 2px solid var(--egg-shadow);
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  }
+  .logo-text { font-size:18px; font-weight:700; letter-spacing:-0.3px; color:#4e3b00; font-family:'Itim',cursive; }
+  .logo-sub { font-size:11px; color:#7a5c00; font-weight:400; }
+
+  /* SHEET CONNECT */
+  #sheet-bar {
+    background: var(--surface2);
+    border-bottom: 2px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #sheet-bar label { font-size:13px; color:var(--text); white-space:nowrap; font-weight:600; }
+  #sheet-id-input {
+    flex:1; min-width:180px; max-width:420px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 7px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    outline: none;
+  }
+  #sheet-id-input:focus { border-color: var(--accent); }
+  .btn-sheet-open {
+    background: transparent;
+    border: 2px solid var(--income);
+    color: var(--income);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px; font-weight:600;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex; align-items:center; gap:6px;
+  }
+  .btn-sheet-open:hover { background: rgba(67,160,71,.1); }
+  .btn-connect {
+    background: var(--egg-yolk);
+    color: #4e3b00;
+    border: 2px solid var(--egg-shadow);
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+  }
+  .btn-connect:hover { transform:translateY(-1px); }
+  .btn-sheet-open {
+    background: transparent;
+    border: 1px solid #34a853;
+    color: #34a853;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex; align-items:center; gap:6px;
+  }
+  .btn-sheet-open:hover { background: rgba(52,168,83,.1); }
+  #sync-status {
+    font-size:12px; font-weight:600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    border: 1.5px solid rgba(0,0,0,.15);
+  }
+  .status-ok { background: rgba(255,255,255,.6); color: #2e7d32; }
+  .status-err { background: rgba(255,255,255,.6); color: #c62828; }
+  .status-info { background: rgba(255,255,255,.4); color: #7a5c00; }
+  body.dark-mode .status-info { background: rgba(255,255,255,.08); color: var(--text-muted); }
+  body.dark-mode .status-ok  { background: rgba(48,209,88,.12);  color: #30d158; }
+  body.dark-mode .status-err { background: rgba(255,69,58,.12);   color: #ff453a; }
+
+  /* MAIN */
+  /* SUMMARY CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 3px 3px 0px var(--egg-shadow);
+  }
+  .card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:4px;
+  }
+  .card-income::before { background: var(--income); }
+  .card-expense::before { background: var(--expense); }
+  .card-balance::before { background: var(--accent); }
+  .card-label { font-size:12px; color:var(--text-muted); margin-bottom:6px; font-weight:600; }
+  .card-amount {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .card-income .card-amount { color: var(--income); }
+  .card-expense .card-amount { color: var(--expense); }
+  .card-balance .card-amount { color: var(--accent); }
+  .card-period { font-size:11px; color:var(--text-muted); margin-top:4px; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    z-index: 150;
+    box-shadow: 0 -3px 16px rgba(249,168,37,.18);
+    height: 68px;
+  }
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+    color: var(--text-muted);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    transition: all .2s;
+    position: relative;
+  }
+  .nav-btn .nav-icon {
+    font-size: 22px;
+    transition: transform .2s;
+    line-height: 1;
+  }
+  .nav-btn.active {
+    color: var(--text);
+  }
+  .nav-btn.active .nav-icon {
+    transform: translateY(-2px);
+  }
+  .nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%; transform: translateX(-50%);
+    width: 20px; height: 3px;
+    background: var(--egg-shadow);
+    border-radius: 2px 2px 0 0;
+  }
+  /* FAB center button */
+  .nav-fab-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .nav-fab {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--egg-yolk), var(--egg-shadow));
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 28px;
+    font-weight: 700;
+    color: #4e3b00;
+    transition: all .2s;
+    position: absolute;
+    bottom: 6px;
+    line-height: 1;
+  }
+  .nav-fab:hover, .nav-fab:active {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  }
+
+  /* HOME PANEL */
+  .home-greeting {
+    background: linear-gradient(135deg, #fdd835 0%, #f9a825 100%);
+    border: 2px solid var(--egg-shadow);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 3px 3px 0px var(--egg-shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .home-greeting-text h2 {
+    font-family: 'Itim', cursive;
+    font-size: 18px;
+    color: #4e3b00;
+    margin-bottom: 4px;
+  }
+  .home-greeting-text p {
+    font-size: 12px;
+    color: #7a5c00;
+  }
+  .home-balance-big {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: 3px 3px 0px var(--egg-shadow);
+  }
+  .home-balance-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .home-balance-amount {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .home-balance-month {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .home-quick-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .home-stat-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+  }
+  .home-stat-icon { font-size: 20px; margin-bottom: 6px; }
+  .home-stat-label { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+  .home-stat-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .home-stat-val.income { color: var(--income); }
+  .home-stat-val.expense { color: var(--expense); }
+  .home-recent-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .home-recent-title a {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* PANEL */
+  .panel { display:none; }
+  .panel.active { display:block; }
+
+  /* ADD FORM */
+  .form-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 3px 3px 0px var(--egg-shadow);
+  }
+  .form-title { font-size:14px; font-weight:700; margin-bottom:14px; color:var(--text); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .form-group { display:flex; flex-direction:column; gap:5px; }
+  .form-group label { font-size:12px; color:var(--text-muted); font-weight:600; }
+  .form-control {
+    background: #fffde7;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 9px 12px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+  }
+  .form-control:focus { border-color: var(--accent); background: #fff; }
+  .type-toggle { display:flex; gap:8px; }
+  .type-btn {
+    flex:1; padding:9px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fffde7;
+    color: var(--text-muted);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .type-btn.income.active { background: rgba(67,160,71,.15); border-color: var(--income); color: var(--income); }
+  .type-btn.expense.active { background: rgba(229,57,53,.15); border-color: var(--expense); color: var(--expense); }
+  .btn-add {
+    width:100%; margin-top:12px;
+    background: linear-gradient(135deg, var(--egg-yolk), var(--egg-shadow));
+    color: #4e3b00; border: 2px solid var(--egg-shadow);
+    border-radius: 12px;
+    padding: 11px;
+    font-family: 'Itim', cursive;
+    font-size: 16px; font-weight:700;
+    cursor: pointer;
+    transition: all .2s;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+  }
+  .btn-add:hover { transform: translateY(-1px); box-shadow: 3px 3px 0px var(--egg-shadow); }
+
+  /* TRANSACTION LIST */
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .list-title { font-size:14px; font-weight:600; color:var(--text-muted); }
+  .filter-month {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 5px 10px;
+    font-size: 13px;
+    font-family: 'Sarabun', sans-serif;
+    outline:none;
+  }
+
+  .tx-item {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: slideIn .2s ease;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+  .tx-icon {
+    width:38px; height:38px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; flex-shrink:0;
+  }
+  .tx-income { background: rgba(34,217,154,.12); }
+  .tx-expense { background: rgba(255,95,109,.12); }
+  .tx-info { flex:1; min-width:0; }
+  .tx-desc { font-size:14px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tx-meta { font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .tx-amount {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px; font-weight:600;
+    flex-shrink:0;
+  }
+  .tx-amount.income { color: var(--income); }
+  .tx-amount.expense { color: var(--expense); }
+  .tx-del {
+    background: none; border: none;
+    color: var(--text-muted);
+    cursor: pointer; font-size:16px;
+    padding: 2px 6px; border-radius:6px;
+    flex-shrink:0;
+  }
+  .tx-del:hover { color: var(--expense); background: rgba(255,95,109,.1); }
+
+  .empty-state {
+    text-align:center; padding:40px 20px;
+    color:var(--text-muted); font-size:14px;
+  }
+  .empty-icon { font-size:48px; margin-bottom:10px; animation: wobble 3s infinite ease-in-out; }
+  @keyframes wobble {
+    0%,100%{ transform:rotate(-5deg); }
+    50%{ transform:rotate(5deg); }
+  }
+
+  /* SUMMARY PANEL */
+  .summary-section { margin-bottom:24px; }
+  .summary-title { font-size:13px; font-weight:700; color:var(--text-muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:.5px; }
+
+  /* CAT BREAKDOWN */
+  .cat-breakdown-title { font-size:13px; font-weight:700; color:var(--text-muted); margin-bottom:8px; }
+  .cat-row { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+  .cat-label { font-size:13px; width:90px; flex-shrink:0; color:var(--text); }
+  .cat-bar-bg { flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden; }
+  .cat-bar-in { height:100%; border-radius:4px; transition:width .5s; }
+  .cat-amount { font-size:12px; font-family:'IBM Plex Mono',monospace; width:80px; text-align:right; flex-shrink:0; }
+  .month-row {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 6px;
+    display: flex; align-items:center;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+  }
+  .month-name { font-size:14px; font-weight:600; flex:1; }
+  .month-bar-wrap { flex:2; margin: 0 14px; }
+  .month-bar-bg { height:6px; background:var(--border); border-radius:3px; position:relative; overflow:hidden; }
+  .month-bar-in { height:100%; border-radius:3px; transition:width .5s ease; }
+  .month-stats { display:flex; gap:0; text-align:right; flex-shrink:0; }
+  .month-stat { font-size:12px; font-family:'IBM Plex Mono',monospace; width:72px; text-align:right; }
+  .month-stat .label { color:var(--text-muted); font-size:10px; display:block; }
+
+  /* SETTINGS */
+  .settings-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 3px 3px 0px var(--egg-shadow);
+  }
+  .settings-title { font-size:14px; font-weight:700; margin-bottom:14px; color:var(--text-muted); }
+  .step { display:flex; gap:12px; margin-bottom:12px; align-items:flex-start; }
+  .step-num {
+    width:24px; height:24px; border-radius:50%;
+    background: var(--accent); color:#fff;
+    font-size:12px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:1px;
+  }
+  .step-text { font-size:13px; line-height:1.6; color:var(--text-muted); }
+  .step-text b { color:var(--text); }
+  .step-text code {
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    background:var(--bg); padding:2px 6px; border-radius:4px;
+    color:var(--yellow);
+  }
+  .copy-script {
+    background:var(--bg); border:1px solid var(--border);
+    border-radius:8px; padding:12px; margin-top:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--yellow); line-height:1.7;
+    white-space:pre-wrap; word-break:break-all;
+    position:relative;
+  }
+  .btn-copy {
+    position:absolute; top:8px; right:8px;
+    background:var(--surface2); border:1px solid var(--border);
+    color:var(--text-muted); border-radius:6px;
+    padding:4px 10px; font-size:11px; cursor:pointer;
+    font-family:'Sarabun',sans-serif;
+  }
+  .btn-copy:hover { color:var(--text); }
+  .gas-url-wrap { display:flex; gap:8px; align-items:center; margin-top:10px; }
+  .gas-url-input {
+    flex:1;
+    background:#fffde7; border:2px solid var(--border);
+    border-radius:8px; color:var(--text);
+    padding:8px 12px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; outline:none;
+  }
+  .gas-url-input:focus { border-color:var(--accent); background:#fff; }
+
+  /* MOBILE */
+  @media(max-width:500px) {
+    .cards { grid-template-columns:1fr 1fr; }
+    .cards .card-balance { grid-column:1/-1; }
+    .form-row { grid-template-columns:1fr; }
+    .month-bar-wrap { display:none; }
+    .month-stats { flex-direction:column; gap:2px; }
+  }
+
+  /* CHART */
+  .chart-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 3px 3px 0px var(--egg-shadow);
+  }
+  .chart-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .pie-wrap {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  /* TOAST */
+  #toast {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    background: var(--egg-yolk);
+    border: 2px solid var(--egg-shadow);
+    border-radius:12px; padding:10px 20px; font-size:13px; font-weight:600;
+    color: #4e3b00;
+    opacity:0; transition:opacity .3s; pointer-events:none; z-index:999;
+    white-space:nowrap; box-shadow: 3px 3px 0px var(--egg-shadow);
+  }
+  #toast.show { opacity:1; }
+
+  /* QUICK ADD BUTTONS */
+  .quick-add-section { margin-bottom: 20px; }
+  .quick-add-title {
+    font-size: 13px; font-weight: 700; color: var(--text-muted);
+    margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .quick-add-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .quick-add-btn {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all .18s;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+    font-family: 'Sarabun', sans-serif;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .quick-add-btn:active { transform: scale(.97); }
+  .quick-add-btn:hover { border-color: var(--accent); box-shadow: 3px 3px 0px var(--egg-shadow); }
+  .quick-add-btn .qa-icon {
+    font-size: 22px; flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .quick-add-btn .qa-info { flex: 1; min-width: 0; }
+  .quick-add-btn .qa-label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .quick-add-btn .qa-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .quick-add-btn.income-type .qa-icon { background: rgba(67,160,71,.12); }
+  .quick-add-btn.expense-type .qa-icon { background: rgba(229,57,53,.1); }
+  .quick-add-btn .qa-badge {
+    font-size: 9px; font-weight: 700; padding: 2px 6px;
+    border-radius: 20px; flex-shrink: 0;
+  }
+  .income-badge { background: rgba(67,160,71,.15); color: var(--income); }
+  .expense-badge { background: rgba(229,57,53,.1); color: var(--expense); }
+
+  /* QUICK ADD MODAL */
+  .qa-modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.45); z-index: 300;
+    align-items: flex-end; justify-content: center;
+  }
+  .qa-modal.show { display: flex; }
+  .qa-modal-box {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px 32px;
+    width: 100%; max-width: 480px;
+    box-shadow: 0 -4px 24px rgba(249,168,37,.2);
+    animation: slideUp .25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .qa-modal-title {
+    font-family: 'Itim', cursive; font-size: 17px;
+    color: var(--text); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .qa-amount-wrap {
+    display: flex; align-items: center;
+    background: #fffde7; border: 2px solid var(--border);
+    border-radius: 14px; padding: 12px 16px;
+    margin-bottom: 12px; gap: 8px;
+  }
+  .qa-amount-wrap:focus-within { border-color: var(--accent); background: #fff; }
+  .qa-currency { font-size: 18px; font-weight: 700; color: var(--text-muted); }
+  .qa-amount-input {
+    flex: 1; border: none; background: transparent;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 24px; font-weight: 700; color: var(--text);
+    outline: none; min-width: 0;
+  }
+  .qa-confirm-btn {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, var(--egg-yolk), var(--egg-shadow));
+    border: 2px solid var(--egg-shadow); border-radius: 14px;
+    font-family: 'Itim', cursive; font-size: 17px; font-weight: 700;
+    color: #4e3b00; cursor: pointer;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+    transition: all .2s;
+  }
+  .qa-confirm-btn:hover { transform: translateY(-1px); }
+  .qa-cancel { display: block; text-align: center; margin-top: 10px;
+    font-size: 13px; color: var(--text-muted); cursor: pointer;
+    font-family: 'Sarabun', sans-serif; background: none; border: none; width: 100%;
+  }
+
+  /* SPENDING BAR */
+  .spending-bar-section { margin-bottom: 20px; }
+  .spending-bar-title {
+    font-size: 13px; font-weight: 700; color: var(--text-muted);
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .spending-bar-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
+  .spending-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+  }
+  .spending-total-bar-wrap {
+    height: 10px; background: var(--border); border-radius: 5px;
+    overflow: hidden; margin-bottom: 12px;
+  }
+  .spending-total-bar-fill {
+    height: 100%; border-radius: 5px;
+    background: linear-gradient(90deg, var(--income), var(--accent));
+    transition: width .6s ease;
+  }
+  .spending-total-bar-fill.over { background: linear-gradient(90deg, var(--accent), var(--expense)); }
+  .spending-total-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--text-muted); margin-bottom: 12px; margin-top: -8px;
+  }
+  .spending-cat-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .spending-cat-icon { font-size: 15px; flex-shrink: 0; width: 22px; text-align: center; }
+  .spending-cat-label { font-size: 12px; color: var(--text); width: 62px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spending-cat-bar-bg { flex: 1; height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .spending-cat-bar-fill { height: 100%; border-radius: 4px; transition: width .5s ease; }
+  .spending-cat-pct { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--text-muted); width: 34px; text-align: right; flex-shrink: 0; }
+  .spending-cat-amt { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--text-muted); min-width: 110px; text-align: right; flex-shrink: 0; white-space: nowrap; }
+  .spending-empty { text-align: center; padding: 16px; color: var(--text-muted); font-size: 13px; }
+
+
+  /* BUDGET SETTINGS */
+  .budget-cat-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .budget-cat-row:last-child { border-bottom: none; }
+  .budget-cat-icon { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+  .budget-cat-name { font-size: 13px; font-weight: 600; flex: 1; color: var(--text); }
+  .budget-input-wrap { position: relative; flex-shrink: 0; }
+  .budget-input {
+    background: #fffde7; border: 2px solid var(--border); border-radius: 9px;
+    color: var(--text); padding: 7px 10px 7px 18px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    outline: none; width: 110px; text-align: right;
+  }
+  .budget-input:focus { border-color: var(--accent); background: #fff; }
+  /* prefix now rendered via JS span */
+  .budget-save-btn {
+    width: 100%; margin-top: 14px;
+    background: linear-gradient(135deg, var(--egg-yolk), var(--egg-shadow));
+    border: 2px solid var(--egg-shadow); border-radius: 10px;
+    padding: 10px; font-family: 'Itim', cursive;
+    font-size: 15px; font-weight: 700; color: #4e3b00;
+    cursor: pointer; box-shadow: 2px 2px 0px var(--egg-shadow);
+    transition: all .2s;
+  }
+  .budget-save-btn:hover { transform: translateY(-1px); }
+
+  /* BUDGET PROGRESS in home spending bar */
+  .spending-cat-budget {
+    font-size: 10px; color: var(--text-muted);
+    width: 44px; text-align: right; flex-shrink: 0;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .spending-cat-over { color: var(--expense) !important; font-weight: 700; }
+
+
+  /* DEBT SYSTEM */
+  .debt-summary-card {
+    background: #fff;
+    border: 2px solid #ffccbc;
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 3px 3px 0px #ff8a65;
+  }
+  body.dark-mode .debt-summary-card { background: var(--card-bg); border-color: #bf360c; box-shadow: 3px 3px 0px #bf360c; }
+  .debt-summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #ff8a65, #e53935);
+    border-radius: 20px 20px 0 0;
+  }
+  .debt-summary-card { position: relative; overflow: hidden; }
+  .debt-panel-title {
+    font-size: 13px; font-weight: 700; color: var(--text-muted);
+    margin-bottom: 12px; text-transform: uppercase; letter-spacing: .5px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .debt-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 2px 2px 0px var(--egg-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  body.dark-mode .debt-card { background: var(--card-bg); }
+  .debt-card::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--expense);
+    border-radius: 0;
+  }
+  .debt-card.paid::before { background: var(--income); }
+  .debt-card-header {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .debt-card-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .debt-card-lender { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .debt-card-amount {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px; font-weight: 700; color: var(--expense);
+    flex-shrink: 0;
+  }
+  .debt-card.paid .debt-card-amount { color: var(--income); }
+  .debt-progress-bar-bg {
+    height: 8px; background: var(--border); border-radius: 4px;
+    overflow: hidden; margin-bottom: 6px;
+  }
+  .debt-progress-bar-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--income), var(--accent));
+    transition: width .5s ease;
+  }
+  .debt-progress-labels {
+    display: flex; justify-content: space-between;
+    font-size: 11px; font-family: 'IBM Plex Mono', monospace;
+    color: var(--text-muted); margin-bottom: 8px;
+  }
+  .debt-card-meta {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .debt-meta-tag {
+    font-size: 11px; padding: 3px 8px; border-radius: 20px;
+    font-weight: 600;
+  }
+  .debt-tag-due { background: rgba(229,57,53,.1); color: var(--expense); }
+  .debt-tag-ok  { background: rgba(67,160,71,.12); color: var(--income); }
+  .debt-tag-rate { background: rgba(249,168,37,.15); color: #b05e00; }
+  .debt-card-actions { display: flex; gap: 6px; }
+  .btn-debt-pay {
+    flex: 1; padding: 8px; border-radius: 10px;
+    border: 2px solid var(--income); background: rgba(67,160,71,.1);
+    color: var(--income); font-family: 'Sarabun', sans-serif;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-debt-pay:hover { background: rgba(67,160,71,.2); }
+  .btn-debt-edit {
+    padding: 8px 12px; border-radius: 10px;
+    border: 2px solid var(--border); background: var(--surface);
+    color: var(--text-muted); font-family: 'Sarabun', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-debt-delete {
+    padding: 8px 12px; border-radius: 10px;
+    border: 2px solid rgba(229,57,53,.3); background: rgba(229,57,53,.07);
+    color: var(--expense); font-family: 'Sarabun', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .2s;
+  }
+  .debt-status-badge {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px; margin-left: 6px;
+  }
+  .badge-active { background: rgba(229,57,53,.12); color: var(--expense); }
+  .badge-paid   { background: rgba(67,160,71,.12); color: var(--income); }
+  .debt-form-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 3px 3px 0px var(--egg-shadow);
+  }
+  body.dark-mode .debt-form-card { background: var(--card-bg); }
+  .debt-empty {
+    text-align: center; padding: 40px 16px;
+    color: var(--text-muted); font-size: 14px;
+  }
+  .debt-empty-icon { font-size: 48px; margin-bottom: 10px; }
+  /* Debt modal */
+  .debt-modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.45); z-index: 300;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .debt-modal.show { display: flex; }
+  .debt-modal-box {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    width: 100%; max-width: 420px;
+    box-shadow: 4px 4px 0px var(--egg-shadow);
+    animation: slideUp .25s ease;
+    max-height: 90vh; overflow-y: auto;
+  }
+  body.dark-mode .debt-modal-box { background: var(--modal-bg); }
+  .debt-modal-title {
+    font-family: 'Itim', cursive; font-size: 17px;
+    color: var(--text); margin-bottom: 16px;
+  }
+  .debt-home-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .debt-home-row:last-child { border-bottom: none; }
+  .debt-home-name { color: var(--text); font-weight: 600; }
+  .debt-home-remain { color: var(--expense); font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13px; }
+
+  /* BUDGET TYPE TOGGLE */
+  .budget-type-toggle {
+    display: flex; border-radius: 8px; overflow: hidden;
+    border: 2px solid var(--border); flex-shrink: 0; margin-right: 6px;
+  }
+  .budget-type-btn {
+    padding: 5px 9px; font-size: 12px; font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    background: #fffde7; border: none; cursor: pointer;
+    color: var(--text-muted); transition: all .15s; line-height: 1;
+  }
+  .budget-type-btn.active {
+    background: var(--egg-yolk); color: #4e3b00;
+  }
+  .budget-type-btn:first-child { border-right: 1px solid var(--border); }
+
+</style>
+<link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+<link rel="apple-touch-icon" href="data:image/jpeg;base64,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">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-mascot">🥚</div>
+    <div class="login-title">MoneyGudetama</div>
+    <div class="login-sub">ใส่รหัสผ่านก่อนเข้าใช้งานนะ...</div>
+    <div class="login-input-wrap">
+      <input class="login-input" id="login-pw" type="password" placeholder="Password" onkeydown="if(event.key==='Enter') doLogin()" style="font-family:'Itim',cursive;letter-spacing:3px;">
+      <button class="login-eye" onclick="toggleVis('login-pw', this)">👁</button>
+    </div>
+    <button class="login-btn" onclick="doLogin()">🔓 เข้าใช้งาน</button>
+    <div class="login-err" id="login-err"></div>
+  </div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon" style="padding:0;overflow:hidden;border-radius:50%;"><img src="data:image/jpeg;base64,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" style="width:42px;height:42px;object-fit:cover;border-radius:50%;"></div>
+    <div>
+      <div class="logo-text">MoneyGudetama</div>
+      <div class="logo-sub">บัญชีรายรับรายจ่าย</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button onclick="syncFromSheet()" title="Refresh" style="background:none;border:none;cursor:pointer;width:28px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;opacity:0.75;transition:opacity .2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--header-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 2v6h-6"/>
+        <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+        <path d="M3 22v-6h6"/>
+        <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+      </svg>
+    </button>
+    <div id="sync-status" class="status-info">ยังไม่เชื่อมต่อ</div>
+  </div>
+</header>
+
+
+
+<main>
+
+
+
+  <!-- HOME PANEL -->
+  <div id="panel-home" class="panel active">
+    <div class="home-greeting">
+      <div style="width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,255,255,.6);background:#fff9c4;display:flex;align-items:center;justify-content:center;font-size:32px;">
+        🥚
+      </div>
+      <div class="home-greeting-text">
+        <h2 id="home-greeting-text">สวัสดี! 🥚</h2>
+        <p>...ขี้เกียจจัดการเงิน แต่ก็ต้องทำ 💰</p>
+      </div>
+    </div>
+
+    <div class="home-balance-big">
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+        <div class="home-balance-label" style="margin-bottom:0;">💜 ยอดคงเหลือเดือนนี้</div>
+        <button class="hide-toggle-btn" id="hide-balance-btn" onclick="toggleHideBalance()" title="ซ่อน/แสดงยอดเงิน">👁</button>
+      </div>
+      <div class="home-balance-amount" id="home-balance" style="margin-top:6px;">฿0</div>
+      <div class="home-balance-month" id="home-balance-month">เดือนนี้</div>
+    </div>
+
+    <div class="home-quick-stats">
+      <div class="home-stat-card">
+        <div class="home-stat-icon">💚</div>
+        <div class="home-stat-label">รายรับเดือนนี้</div>
+        <div class="home-stat-val income" id="home-income">฿0</div>
+      </div>
+      <div class="home-stat-card">
+        <div class="home-stat-icon">❤️</div>
+        <div class="home-stat-label">รายจ่ายเดือนนี้</div>
+        <div class="home-stat-val expense" id="home-expense">฿0</div>
+      </div>
+    </div>
+
+    <!-- QUICK ADD -->
+    <div class="quick-add-section">
+      <div class="quick-add-title">⚡ เพิ่มด่วน</div>
+      <div class="quick-add-grid">
+        <button class="quick-add-btn income-type" onclick="openQA('income','เงินเดือน','💼','เงินเดือน')">
+          <div class="qa-icon">💼</div>
+          <div class="qa-info">
+            <div class="qa-label">เงินเดือน</div>
+            <div class="qa-sub">รายรับ</div>
+          </div>
+          <span class="qa-badge income-badge">+รับ</span>
+        </button>
+        <button class="quick-add-btn income-type" onclick="openQA('income','รายได้อื่น','💰','รายได้อื่น')">
+          <div class="qa-icon">💰</div>
+          <div class="qa-info">
+            <div class="qa-label">รายได้อื่น</div>
+            <div class="qa-sub">รายรับ</div>
+          </div>
+          <span class="qa-badge income-badge">+รับ</span>
+        </button>
+        <button class="quick-add-btn expense-type" onclick="openQA('expense','อาหาร','🍜','ค่าอาหาร')">
+          <div class="qa-icon">🍜</div>
+          <div class="qa-info">
+            <div class="qa-label">ค่าอาหาร</div>
+            <div class="qa-sub">รายจ่าย</div>
+          </div>
+          <span class="qa-badge expense-badge">-จ่าย</span>
+        </button>
+        <button class="quick-add-btn expense-type" onclick="openQA('expense','เดินทาง','🚗','ค่าเดินทาง')">
+          <div class="qa-icon">🚗</div>
+          <div class="qa-info">
+            <div class="qa-label">ค่าเดินทาง</div>
+            <div class="qa-sub">รายจ่าย</div>
+          </div>
+          <span class="qa-badge expense-badge">-จ่าย</span>
+        </button>
+        <button class="quick-add-btn expense-type" onclick="openQA('expense','ช้อปปิ้ง','🛍️','ช้อปปิ้ง')">
+          <div class="qa-icon">🛍️</div>
+          <div class="qa-info">
+            <div class="qa-label">ช้อปปิ้ง</div>
+            <div class="qa-sub">รายจ่าย</div>
+          </div>
+          <span class="qa-badge expense-badge">-จ่าย</span>
+        </button>
+        <button class="quick-add-btn expense-type" onclick="openQA('expense','ลงทุน','📈','ลงทุน')">
+          <div class="qa-icon">📈</div>
+          <div class="qa-info">
+            <div class="qa-label">ลงทุน</div>
+            <div class="qa-sub">รายจ่าย</div>
+          </div>
+          <span class="qa-badge expense-badge">-จ่าย</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SPENDING BAR -->
+    <div class="spending-bar-section">
+      <div class="spending-bar-title">
+        <span>📊 ใช้จ่ายจากรายรับ</span>
+      </div>
+      <div class="spending-bar-sub" id="spending-bar-sub">เดือนนี้ยังไม่มีข้อมูล</div>
+      <div class="spending-card" id="spending-card">
+        <div class="spending-empty">ยังไม่มีข้อมูลรายรับเดือนนี้ 🥚</div>
+      </div>
+    </div>
+
+    <!-- HOME DEBT SUMMARY -->
+    <div id="home-debt-section" style="display:none;margin-bottom:18px;"></div>
+
+    <div>
+      <div class="home-recent-title">
+        <span>🕐 รายการล่าสุด</span>
+        <a href="#" onclick="switchTab('list');return false;">ดูทั้งหมด →</a>
+      </div>
+      <div id="home-recent-list"></div>
+    </div>
+  </div>
+  <!-- ADD PANEL -->
+  <div id="panel-add" class="panel">
+    <div class="form-card">
+      <div class="form-title">เพิ่มรายการใหม่</div>
+      <div class="type-toggle" style="margin-bottom:12px;">
+        <button class="type-btn income active" id="btn-income" onclick="setType('income')">+ รายรับ</button>
+        <button class="type-btn expense" id="btn-expense" onclick="setType('expense')">- รายจ่าย</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>หมวดหมู่</label>
+          <select class="form-control" id="f-cat">
+            <option value="อาหาร">🍜 อาหาร</option>
+            <option value="เดินทาง">🚗 เดินทาง</option>
+            <option value="ที่พัก">🏠 ที่พัก</option>
+            <option value="สุขภาพ">💊 สุขภาพ</option>
+            <option value="ช้อปปิ้ง">🛍️ ช้อปปิ้ง</option>
+            <option value="บันเทิง">🎮 บันเทิง</option>
+            <option value="เงินเดือน">💼 เงินเดือน</option>
+            <option value="รายได้อื่น">💰 รายได้อื่น</option>
+            <option value="ลงทุน">📈 ลงทุน</option>
+            <option value="อื่นๆ">📦 อื่นๆ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>วันที่</label>
+          <div style="display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:6px;">
+            <select class="form-control" id="f-day"></select>
+            <select class="form-control" id="f-month">
+              <option value="01">มกราคม</option><option value="02">กุมภาพันธ์</option>
+              <option value="03">มีนาคม</option><option value="04">เมษายน</option>
+              <option value="05">พฤษภาคม</option><option value="06">มิถุนายน</option>
+              <option value="07">กรกฎาคม</option><option value="08">สิงหาคม</option>
+              <option value="09">กันยายน</option><option value="10">ตุลาคม</option>
+              <option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
+            </select>
+            <select class="form-control" id="f-year"></select>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>รายละเอียด</label>
+          <input class="form-control" id="f-desc" type="text" placeholder="เช่น ค่าข้าว, เงินเดือน..." onkeydown="if(event.key==='Enter') addTransaction()">
+        </div>
+        <div class="form-group">
+          <label>จำนวนเงิน (บาท)</label>
+          <input class="form-control" id="f-amount" type="text" inputmode="decimal" placeholder="0" oninput="formatAmountInput(this)" onkeydown="if(event.key==='Enter') addTransaction()">
+        </div>
+      </div>
+      <button class="btn-add" onclick="addTransaction()">เพิ่มรายการ</button>
+    </div>
+
+    <!-- DEBT SECTION inside Add panel -->
+    <div class="form-card" style="margin-top:16px;padding:16px 18px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div style="font-size:14px;font-weight:700;color:var(--text);">💳 รายการหนี้สิน</div>
+        <button onclick="openDebtModal()" style="background:linear-gradient(135deg,var(--egg-yolk),var(--egg-shadow));border:2px solid var(--egg-shadow);border-radius:10px;padding:6px 12px;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:#4e3b00;">+ เพิ่มหนี้</button>
+      </div>
+      <!-- debt summary bar -->
+      <div class="debt-summary-card" id="debt-summary-card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="font-size:13px;font-weight:700;color:var(--text);">💸 ยอดหนี้คงค้างทั้งหมด</div>
+          <div id="debt-total-amount" style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700;color:var(--expense);">฿0</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="text-align:center;padding:10px;background:rgba(229,57,53,.07);border-radius:12px;border:1px solid rgba(229,57,53,.2);">
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">รายการที่ค้างอยู่</div>
+            <div id="debt-active-count" style="font-size:20px;font-weight:700;color:var(--expense);">0</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:rgba(67,160,71,.07);border-radius:12px;border:1px solid rgba(67,160,71,.2);">
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">ชำระแล้ว</div>
+            <div id="debt-paid-count" style="font-size:20px;font-weight:700;color:var(--income);">0</div>
+          </div>
+        </div>
+      </div>
+      <div id="debt-list"></div>
+    </div>
+  </div>
+
+  <!-- LIST PANEL -->
+  <div id="panel-list" class="panel">
+    <div class="list-header">
+      <div class="list-title">รายการทั้งหมด</div>
+      <div style="display:flex; gap:6px;">
+        <select class="filter-month" id="filter-month-m" onchange="renderList()"></select>
+        <select class="filter-month" id="filter-month-y" onchange="renderList()" style="width:80px;"></select>
+      </div>
+    </div>
+    <div style="margin-bottom:12px; position:relative;">
+      <input id="search-input" class="form-control" type="text" placeholder="🔍 ค้นหารายการ..." oninput="renderList()" style="padding-left:14px; font-size:13px;">
+    </div>
+    <div id="tx-list"></div>
+  </div>
+
+  <!-- SUMMARY PANEL -->
+  <div id="panel-summary" class="panel">
+    <div class="summary-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div class="summary-title" style="margin-bottom:0;">สรุปรายเดือน</div>
+        <div style="display:flex;gap:6px;">
+          <select class="filter-month" id="summary-month-select" onchange="renderSummary()"></select>
+          <select class="filter-month" id="summary-year-select2" onchange="renderSummary()" style="width:80px;"></select>
+        </div>
+      </div>
+      <!-- monthly detail cards -->
+      <div class="cards" id="month-detail-cards" style="margin-bottom:16px;"></div>
+      <!-- category breakdown -->
+      <div id="cat-breakdown" style="margin-bottom:20px;"></div>
+
+      <!-- PIE CHART: category proportion -->
+      <div class="chart-card" id="pie-chart-wrap" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div class="chart-title" style="margin-bottom:0;">🥧 สัดส่วนหมวดหมู่รายจ่าย</div>
+          <button onclick="toggleChart('pie')" id="btn-toggle-pie" style="background:var(--surface2);border:1.5px solid var(--border);color:var(--text-muted);border-radius:8px;padding:4px 12px;font-size:12px;font-family:'Sarabun',sans-serif;cursor:pointer;font-weight:600;">ซ่อน</button>
+        </div>
+        <div id="pie-chart-body">
+          <div class="pie-wrap">
+            <canvas id="pie-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="summary-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div class="summary-title" style="margin-bottom:0;">ภาพรวมทั้งปี <span id="year-label"></span></div>
+        <select class="filter-month" id="summary-year-select" onchange="renderSummary()" style="width:80px;"></select>
+      </div>
+      <!-- BAR CHART: income vs expense per month -->
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div class="chart-title" style="margin-bottom:0;">📊 รายรับ vs รายจ่าย รายเดือน</div>
+          <button onclick="toggleChart('bar')" id="btn-toggle-bar" style="background:var(--surface2);border:1.5px solid var(--border);color:var(--text-muted);border-radius:8px;padding:4px 12px;font-size:12px;font-family:'Sarabun',sans-serif;cursor:pointer;font-weight:600;">ซ่อน</button>
+        </div>
+        <div id="bar-chart-body">
+          <div class="chart-wrap">
+            <canvas id="bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="monthly-summary"></div>
+      <div class="cards" style="margin-top:14px;margin-bottom:0;">
+        <div class="card card-income">
+          <div class="card-label">รายรับรวม</div>
+          <div class="card-amount" id="year-income">฿0</div>
+        </div>
+        <div class="card card-expense">
+          <div class="card-label">รายจ่ายรวม</div>
+          <div class="card-amount" id="year-expense">฿0</div>
+        </div>
+        <div class="card card-balance">
+          <div class="card-label">คงเหลือรวม</div>
+          <div class="card-amount" id="year-balance">฿0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="panel-settings" class="panel">
+    <div class="settings-card">
+      <div class="settings-title">⚙️ ตั้งค่า Google Sheet</div>
+
+      <!-- Sheet ID -->
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Google Sheet ID</label>
+        <div id="sheet-id-saved" style="display:none; margin-top:6px; align-items:center; justify-content:space-between; background:rgba(34,217,154,.08); border:1px solid var(--income); border-radius:8px; padding:10px 14px;">
+          <span style="font-size:13px; color:var(--income); font-weight:600;">🟢 เชื่อมต่อแล้ว</span>
+          <button onclick="editField('sheet-id')" style="background:none;border:none;color:var(--text-muted);font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;">แก้ไข</button>
+        </div>
+        <div id="sheet-id-form" style="margin-top:6px;">
+          <div class="gas-url-wrap">
+            <input id="sheet-id-input" class="gas-url-input" type="text" placeholder="ใส่ ID จาก URL ของ Google Sheet...">
+            <button class="btn-connect" onclick="connectSheet()">บันทึก</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apps Script URL -->
+      <div class="form-group" style="margin-bottom:20px;">
+        <label>Apps Script Web App URL</label>
+        <div id="gas-url-saved" style="display:none; margin-top:6px; align-items:center; justify-content:space-between; background:rgba(34,217,154,.08); border:1px solid var(--income); border-radius:8px; padding:10px 14px;">
+          <span style="font-size:13px; color:var(--income); font-weight:600;">🟢 เชื่อมต่อแล้ว</span>
+          <button onclick="editField('gas-url')" style="background:none;border:none;color:var(--text-muted);font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;">แก้ไข</button>
+        </div>
+        <div id="gas-url-form" style="margin-top:6px;">
+          <div class="gas-url-wrap">
+            <input id="gas-url" class="gas-url-input" type="text" placeholder="https://script.google.com/macros/s/...">
+            <button class="btn-connect" onclick="saveGasUrl()">บันทึก</button>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">วาง URL แล้วกดบันทึก เพื่อซิงค์กับ Google Sheet</div>
+        </div>
+        <a id="sheet-link" href="#" target="_blank" style="display:none; margin-top:10px; font-size:13px; color:var(--income); text-decoration:none;">
+          📊 เปิด Google Sheet ↗
+        </a>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:16px;">
+        <button onclick="resetData()" style="width:100%; background:rgba(255,95,109,.1); border:1px solid var(--expense); color:var(--expense); border-radius:9px; padding:11px; font-family:'Sarabun',sans-serif; font-size:14px; font-weight:600; cursor:pointer;">
+          🗑️ ล้างข้อมูลทั้งหมด
+        </button>
+
+      </div>
+    </div>
+
+    <!-- DARK MODE + HIDE BALANCE SETTINGS CARD -->
+    <div class="settings-card">
+      <div class="settings-title">🎨 การแสดงผล</div>
+
+      <!-- Dark Mode Toggle -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:20px;">🌙</span>
+          <div>
+            <div style="font-size:14px; font-weight:700; color:var(--text);">Dark Mode</div>
+
+          </div>
+        </div>
+        <label style="position:relative;display:inline-block;width:50px;height:28px;flex-shrink:0;">
+          <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode(this.checked)" style="opacity:0;width:0;height:0;">
+          <span id="dark-mode-slider" style="position:absolute;cursor:pointer;inset:0;background:#ccc;border-radius:28px;transition:.3s;">
+            <span style="position:absolute;content:'';height:22px;width:22px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s;display:block;transform:translateX(0);"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Hide Balance Toggle -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:20px;">🙈</span>
+          <div>
+            <div style="font-size:14px; font-weight:700; color:var(--text);">ซ่อนยอดเงิน</div>
+
+          </div>
+        </div>
+        <label style="position:relative;display:inline-block;width:50px;height:28px;flex-shrink:0;">
+          <input type="checkbox" id="hide-balance-toggle" onchange="setHideBalance(this.checked)" style="opacity:0;width:0;height:0;">
+          <span id="hide-balance-slider" style="position:absolute;cursor:pointer;inset:0;background:#ccc;border-radius:28px;transition:.3s;">
+            <span style="position:absolute;content:'';height:22px;width:22px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s;display:block;transform:translateX(0);"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- BUDGET SETTINGS CARD -->
+    <div class="settings-card">
+      <div class="settings-title">🎯 ตั้งงบประมาณรายหมวด</div>
+      
+      <div id="budget-rows-container"></div>
+      <button class="budget-save-btn" onclick="saveBudgets()">💾 บันทึกงบประมาณ</button>
+    </div>
+
+  </div>
+</main>
+
+<!-- EDIT MODAL -->
+<div id="edit-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:200; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#fff; border:2px solid var(--border); border-radius:20px; padding:22px; width:100%; max-width:400px; box-shadow:4px 4px 0px var(--egg-shadow);">
+    <div style="font-size:15px; font-weight:700; color:var(--text); margin-bottom:16px;">✏️ แก้ไขรายการ</div>
+
+    <div class="type-toggle" style="margin-bottom:12px;">
+      <button class="type-btn income" id="edit-btn-income" onclick="setEditType('income')">+ รายรับ</button>
+      <button class="type-btn expense" id="edit-btn-expense" onclick="setEditType('expense')">- รายจ่าย</button>
+    </div>
+
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>หมวดหมู่</label>
+      <select class="form-control" id="edit-cat">
+        <option value="อาหาร">🍜 อาหาร</option>
+        <option value="เดินทาง">🚗 เดินทาง</option>
+        <option value="ที่พัก">🏠 ที่พัก</option>
+        <option value="สุขภาพ">💊 สุขภาพ</option>
+        <option value="ช้อปปิ้ง">🛍️ ช้อปปิ้ง</option>
+        <option value="บันเทิง">🎮 บันเทิง</option>
+        <option value="เงินเดือน">💼 เงินเดือน</option>
+        <option value="รายได้อื่น">💰 รายได้อื่น</option>
+        <option value="ลงทุน">📈 ลงทุน</option>
+            <option value="อื่นๆ">📦 อื่นๆ</option>
+      </select>
+    </div>
+
+    <div class="form-row" style="margin-bottom:10px;">
+      <div class="form-group">
+        <label>รายละเอียด</label>
+        <input class="form-control" id="edit-desc" type="text" placeholder="รายละเอียด">
+      </div>
+      <div class="form-group">
+        <label>จำนวนเงิน (บาท)</label>
+        <input class="form-control" id="edit-amount" type="text" inputmode="decimal" placeholder="0" oninput="formatAmountInput(this)">
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label>วันที่</label>
+      <div style="display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:6px;">
+        <select class="form-control" id="edit-day"></select>
+        <select class="form-control" id="edit-month">
+          <option value="01">มกราคม</option><option value="02">กุมภาพันธ์</option>
+          <option value="03">มีนาคม</option><option value="04">เมษายน</option>
+          <option value="05">พฤษภาคม</option><option value="06">มิถุนายน</option>
+          <option value="07">กรกฎาคม</option><option value="08">สิงหาคม</option>
+          <option value="09">กันยายน</option><option value="10">ตุลาคม</option>
+          <option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
+        </select>
+        <select class="form-control" id="edit-year"></select>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <button onclick="closeEditModal()" style="flex:1; padding:10px; border-radius:10px; border:2px solid var(--border); background:var(--surface); font-family:'Sarabun',sans-serif; font-size:14px; font-weight:600; cursor:pointer; color:var(--text-muted);">ยกเลิก</button>
+      <button onclick="saveEdit()" style="flex:2; padding:10px; border-radius:10px; border:2px solid var(--egg-shadow); background:linear-gradient(135deg,var(--egg-yolk),var(--egg-shadow)); font-family:'Itim',cursive; font-size:15px; font-weight:700; cursor:pointer; color:#4e3b00; box-shadow:2px 2px 0px var(--egg-shadow);">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- DEBT ADD/EDIT MODAL -->
+<div id="debt-modal" class="debt-modal" onclick="if(event.target===this)closeDebtModal()">
+  <div class="debt-modal-box">
+    <div class="debt-modal-title" id="debt-modal-title">💳 เพิ่มรายการหนี้</div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>ชื่อหนี้ / รายการ</label>
+      <input class="form-control" id="debt-name" type="text" placeholder="เช่น สินเชื่อรถ, หนี้บัตรเครดิต...">
+    </div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>เจ้าหนี้ / แหล่งที่มา</label>
+      <input class="form-control" id="debt-lender" type="text" placeholder="เช่น ธนาคาร, เพื่อน...">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div class="form-group">
+        <label>ยอดหนี้ทั้งหมด (บาท)</label>
+        <input class="form-control" id="debt-total" type="text" inputmode="decimal" placeholder="0" oninput="formatAmountInput(this)">
+      </div>
+      <div class="form-group">
+        <label>ชำระไปแล้ว (บาท)</label>
+        <input class="form-control" id="debt-paid-amt" type="text" inputmode="decimal" placeholder="0" oninput="formatAmountInput(this)">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div class="form-group">
+        <label>ดอกเบี้ย (% ต่อปี)</label>
+        <input class="form-control" id="debt-rate" type="text" inputmode="decimal" placeholder="0" oninput="formatAmountInput(this)">
+      </div>
+      <div class="form-group">
+        <label>วันครบกำหนด</label>
+        <input class="form-control" id="debt-due" type="date">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:16px;">
+      <label>หมายเหตุ</label>
+      <input class="form-control" id="debt-note" type="text" placeholder="รายละเอียดเพิ่มเติม...">
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="closeDebtModal()" style="flex:1;padding:10px;border-radius:10px;border:2px solid var(--border);background:var(--surface);font-family:'Sarabun',sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:var(--text-muted);">ยกเลิก</button>
+      <button onclick="saveDebt()" style="flex:2;padding:10px;border-radius:10px;border:2px solid var(--egg-shadow);background:linear-gradient(135deg,var(--egg-yolk),var(--egg-shadow));font-family:'Itim',cursive;font-size:15px;font-weight:700;cursor:pointer;color:#4e3b00;box-shadow:2px 2px 0px var(--egg-shadow);">💾 บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- DEBT PAY MODAL -->
+<div id="debt-pay-modal" class="debt-modal" onclick="if(event.target===this)closeDebtPayModal()">
+  <div class="debt-modal-box">
+    <div class="debt-modal-title">💰 บันทึกการชำระหนี้</div>
+    <div id="debt-pay-info" style="background:rgba(229,57,53,.07);border:1px solid rgba(229,57,53,.2);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--text);"></div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>จำนวนที่ชำระ (บาท)</label>
+      <input class="form-control" id="debt-pay-amount" type="text" inputmode="decimal" placeholder="0" oninput="formatAmountInput(this)">
+    </div>
+    <div class="form-group" style="margin-bottom:16px;">
+      <label>หมายเหตุ</label>
+      <input class="form-control" id="debt-pay-note" type="text" placeholder="เช่น ชำระงวดที่ 3...">
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="closeDebtPayModal()" style="flex:1;padding:10px;border-radius:10px;border:2px solid var(--border);background:var(--surface);font-family:'Sarabun',sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:var(--text-muted);">ยกเลิก</button>
+      <button onclick="confirmDebtPay()" style="flex:2;padding:10px;border-radius:10px;border:2px solid var(--income);background:rgba(67,160,71,.15);font-family:'Itim',cursive;font-size:15px;font-weight:700;cursor:pointer;color:var(--income);">✅ บันทึกการชำระ</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK ADD MODAL -->
+<div id="qa-modal" class="qa-modal" onclick="if(event.target===this)closeQA()">
+  <div class="qa-modal-box">
+    <div class="qa-modal-title" id="qa-modal-title">💼 เพิ่มเงินเดือน</div>
+    <div class="qa-amount-wrap">
+      <span class="qa-currency">฿</span>
+      <input id="qa-amount-input" class="qa-amount-input" type="text" inputmode="decimal"
+        placeholder="0" oninput="formatAmountInput(this)"
+        onkeydown="if(event.key==='Enter')confirmQA()">
+    </div>
+    <button class="qa-confirm-btn" onclick="confirmQA()">✅ บันทึกเลย!</button>
+    <button class="qa-cancel" onclick="closeQA()">ยกเลิก</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+    <span class="nav-icon">🏠</span>
+    <span>หน้าแรก</span>
+  </button>
+  <button class="nav-btn" id="nav-list" onclick="switchTab('list')">
+    <span class="nav-icon">📋</span>
+    <span>รายการ</span>
+  </button>
+  <div class="nav-fab-wrap">
+    <button class="nav-fab" onclick="switchTab('add')" id="nav-fab" title="เพิ่มรายการ">＋</button>
+  </div>
+  <button class="nav-btn" id="nav-summary" onclick="switchTab('summary')">
+    <span class="nav-icon">📊</span>
+    <span>สรุป</span>
+  </button>
+  <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+    <span class="nav-icon">⚙️</span>
+    <span>ตั้งค่า</span>
+  </button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+// LOGIN
+const CORRECT_PW = '0875055050';
+(function(){
+  const ok = sessionStorage.getItem('mf_auth');
+  if(ok === '1') document.getElementById('login-screen').style.display = 'none';
+})();
+
+function doLogin(){
+  const pw = document.getElementById('login-pw').value;
+  if(pw === CORRECT_PW){
+    sessionStorage.setItem('mf_auth','1');
+    document.getElementById('login-screen').style.display = 'none';
+  } else {
+    const err = document.getElementById('login-err');
+    err.textContent = '❌ รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง';
+    const box = document.querySelector('.login-box');
+    box.classList.remove('login-shake');
+    void box.offsetWidth;
+    box.classList.add('login-shake');
+    document.getElementById('login-pw').value = '';
+    document.getElementById('login-pw').focus();
+  }
+}
+
+// STATE
+let transactions = JSON.parse(localStorage.getItem('mf_txs') || '[]');
+let sheetId = localStorage.getItem('mf_sheet_id') || '';
+let gasUrl = localStorage.getItem('mf_gas_url') || '';
+let currentType = 'income';
+let budgets = JSON.parse(localStorage.getItem('mf_budgets') || '{}');
+let debts = JSON.parse(localStorage.getItem('mf_debts') || '[]');
+let editingDebtId = null;
+let payingDebtId = null;
+
+// INIT
+const today = new Date();
+const curMonth = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
+document.getElementById('year-label').textContent = today.getFullYear();
+
+// Populate day dropdown
+(function(){
+  const dayEl = document.getElementById('f-day');
+  for(let d=1;d<=31;d++){
+    const o = document.createElement('option');
+    o.value = String(d).padStart(2,'0');
+    o.textContent = d;
+    if(d === today.getDate()) o.selected = true;
+    dayEl.appendChild(o);
+  }
+  // Populate year dropdown (form)
+  const yearEl = document.getElementById('f-year');
+  for(let y=today.getFullYear()+2; y>=today.getFullYear()-3; y--){
+    const o = document.createElement('option');
+    o.value = y; o.textContent = y;
+    if(y === today.getFullYear()) o.selected = true;
+    yearEl.appendChild(o);
+  }
+  // Set current month (form)
+  document.getElementById('f-month').value = String(today.getMonth()+1).padStart(2,'0');
+
+  // Populate filter month dropdown
+  const thMonthNames = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  const mEl = document.getElementById('filter-month-m');
+  thMonthNames.forEach((name, i) => {
+    const o = document.createElement('option');
+    o.value = String(i+1).padStart(2,'0');
+    o.textContent = name;
+    if(i === today.getMonth()) o.selected = true;
+    mEl.appendChild(o);
+  });
+
+  // Populate filter year dropdown
+  const yEl = document.getElementById('filter-month-y');
+  for(let y=today.getFullYear()+2; y>=today.getFullYear()-3; y--){
+    const o = document.createElement('option');
+    o.value = y; o.textContent = y;
+    if(y === today.getFullYear()) o.selected = true;
+    yEl.appendChild(o);
+  }
+})();
+
+if(sheetId) {
+  document.getElementById('sheet-id-input').value = sheetId;
+  document.getElementById('sheet-link').href = `https://docs.google.com/spreadsheets/d/${sheetId}`;
+  document.getElementById('sheet-link').style.display = 'inline-flex';
+  document.getElementById('sheet-id-saved').style.display = 'flex';
+  document.getElementById('sheet-id-form').style.display = 'none';
+}
+if(gasUrl) {
+  document.getElementById('gas-url').value = gasUrl;
+  document.getElementById('gas-url-saved').style.display = 'flex';
+  document.getElementById('gas-url-form').style.display = 'none';
+  document.getElementById('sync-status').textContent = '🔗 เชื่อมต่อแล้ว';
+  document.getElementById('sync-status').className = 'status-ok';
+  syncFromSheet();
+}
+
+renderAll();
+renderHome();
+setTimeout(applyHideBalance, 200);
+
+// TYPE
+function setType(t){
+  currentType = t;
+  document.getElementById('btn-income').classList.toggle('active', t==='income');
+  document.getElementById('btn-expense').classList.toggle('active', t==='expense');
+  // auto-select category
+  const cat = document.getElementById('f-cat');
+  if(t === 'income') {
+    cat.value = 'เงินเดือน';
+  } else {
+    cat.value = 'อาหาร';
+  }
+}
+
+// TABS
+function switchTab(tab){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  ['home','list','summary','settings'].forEach(t => {
+    const btn = document.getElementById('nav-'+t);
+    if(btn) btn.classList.toggle('active', t === tab);
+  });
+  const fab = document.getElementById('nav-fab');
+  if(fab) fab.style.transform = tab === 'add' ? 'scale(1.1)' : '';
+  if(tab === 'list') renderList();
+  if(tab === 'summary') renderSummary();
+  if(tab === 'home') { renderHome(); applyHideBalance(); }
+  if(tab === 'settings') loadBudgetInputs();
+  if(tab === 'add') renderDebtList();
+}
+
+function renderHome(){
+  const thMonths = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const now = new Date();
+  const monthStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const monthTxs = transactions.filter(t => normDate(t.date).startsWith(monthStr));
+  const income = monthTxs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const expense = monthTxs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const balance = income - expense;
+
+  // greeting based on time
+  const hr = now.getHours();
+  let greet = hr < 12 ? 'อรุณสวัสดิ์! ☀️' : hr < 17 ? 'สวัสดีตอนบ่าย! 🌤️' : 'สวัสดีตอนเย็น! 🌙';
+  document.getElementById('home-greeting-text').textContent = greet;
+  document.getElementById('home-balance').textContent = '฿' + balance.toLocaleString('th-TH', {minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('home-balance').style.color = balance >= 0 ? 'var(--accent)' : 'var(--expense)';
+  document.getElementById('home-balance-month').textContent = `${thMonths[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('home-income').textContent = '฿' + income.toLocaleString('th-TH');
+  document.getElementById('home-expense').textContent = '฿' + expense.toLocaleString('th-TH');
+
+  // spending bar
+  renderSpendingBar(income, monthTxs);
+  // debt summary
+  renderHomeDebt();
+
+  // recent 5
+  const recent = [...transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  const listEl = document.getElementById('home-recent-list');
+  if(!recent.length){
+    listEl.innerHTML = '<div class="empty-state"><div class="empty-icon">🥚</div><div>ยังไม่มีรายการ กดปุ่ม + เพื่อเริ่มต้น</div></div>';
+    return;
+  }
+  const catIcons = {อาหาร:'🍜',เดินทาง:'🚗',ที่พัก:'🏠',สุขภาพ:'💊',ช้อปปิ้ง:'🛍️',บันเทิง:'🎮',เงินเดือน:'💼',รายได้อื่น:'💰',อื่นๆ:'📦',ลงทุน:'📈'};
+  listEl.innerHTML = recent.map(t => `
+    <div class="tx-item">
+      <div class="tx-icon ${t.type === 'income' ? 'tx-income' : 'tx-expense'}">${catIcons[t.cat]||'📦'}</div>
+      <div class="tx-info">
+        <div class="tx-desc">${t.desc}</div>
+        <div class="tx-meta">${formatDate(t.date)} · ${t.cat}</div>
+      </div>
+      <div class="tx-amount ${t.type}">${t.type==='income'?'+':'-'}฿${t.amount.toLocaleString('th-TH')}</div>
+    </div>
+  `).join('');
+}
+
+// ADD
+async function addTransaction(){
+  const rawAmount = document.getElementById('f-amount').value.replace(/,/g,'');
+  const amount = parseFloat(rawAmount);
+  const day = document.getElementById('f-day').value;
+  const month = document.getElementById('f-month').value;
+  const year = document.getElementById('f-year').value;
+  const date = `${year}-${month}-${day}`;
+  const desc = document.getElementById('f-desc').value.trim();
+  const cat = document.getElementById('f-cat').value;
+  if(!amount || amount <= 0) { toast('⚠️ กรุณากรอกจำนวนเงิน'); return; }
+
+  const tx = {
+    id: Date.now().toString(),
+    date, type: currentType,
+    amount, desc: desc || cat, cat
+  };
+
+  transactions.unshift(tx);
+  save();
+  renderAll();
+  document.getElementById('f-amount').value = '';
+  document.getElementById('f-desc').value = '';
+  toast(currentType === 'income' ? '✅ เพิ่มรายรับแล้ว' : '✅ เพิ่มรายจ่ายแล้ว');
+
+  // sync to sheet
+  if(gasUrl) await pushToSheet(tx);
+}
+
+async function deleteTransaction(id){
+  transactions = transactions.filter(t => t.id !== id);
+  save();
+  renderAll();
+  renderList();
+  toast('🗑️ ลบรายการแล้ว');
+  if(gasUrl) await deleteFromSheet(id);
+}
+
+function save(){
+  localStorage.setItem('mf_txs', JSON.stringify(transactions));
+}
+
+// SHEET
+function connectSheet(){
+  const id = document.getElementById('sheet-id-input').value.trim();
+  if(!id){ toast('⚠️ กรุณากรอก Sheet ID'); return; }
+  sheetId = id;
+  localStorage.setItem('mf_sheet_id', id);
+  document.getElementById('sheet-link').href = `https://docs.google.com/spreadsheets/d/${id}`;
+  document.getElementById('sheet-link').style.display = 'inline-flex';
+  document.getElementById('sheet-id-saved').style.display = 'flex';
+  document.getElementById('sheet-id-form').style.display = 'none';
+  toast('✅ บันทึก Sheet ID แล้ว');
+}
+
+function saveGasUrl(){
+  const url = document.getElementById('gas-url').value.trim();
+  if(!url){ toast('⚠️ กรุณากรอก Apps Script URL'); return; }
+  gasUrl = url;
+  localStorage.setItem('mf_gas_url', url);
+  document.getElementById('gas-url-saved').style.display = 'flex';
+  document.getElementById('gas-url-form').style.display = 'none';
+  document.getElementById('sync-status').textContent = '🔗 เชื่อมต่อแล้ว';
+  document.getElementById('sync-status').className = 'status-ok';
+  toast('✅ บันทึก URL แล้ว กำลังดึงข้อมูล...');
+  syncFromSheet();
+}
+
+function editField(field){
+  if(field === 'sheet-id'){
+    document.getElementById('sheet-id-saved').style.display = 'none';
+    document.getElementById('sheet-id-form').style.display = 'block';
+    document.getElementById('sheet-id-input').focus();
+  } else if(field === 'gas-url'){
+    document.getElementById('gas-url-saved').style.display = 'none';
+    document.getElementById('gas-url-form').style.display = 'block';
+    document.getElementById('gas-url').focus();
+  }
+}
+
+async function pushToSheet(tx){
+  try {
+    await fetch(gasUrl, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'add', ...tx})
+    });
+  } catch(e){}
+}
+
+async function deleteFromSheet(id){
+  try {
+    await fetch(gasUrl, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'delete', id})
+    });
+  } catch(e){}
+}
+
+async function syncFromSheet(){
+  if(!gasUrl) return;
+  try {
+    document.getElementById('sync-status').textContent = '🔄 กำลังซิงค์...';
+    document.getElementById('sync-status').className = 'status-info';
+    const res = await fetch(gasUrl + '?t=' + Date.now());
+    const data = await res.json();
+    if(data && data.transactions && Array.isArray(data.transactions)){
+      transactions = data.transactions.map(r => ({
+        id: String(r.id), date: normDate(r.date), type: r.type,
+        amount: parseFloat(r.amount), desc: r.desc, cat: r.cat
+      })).filter(r => r.id && r.date && r.amount);
+      transactions.sort((a,b) => b.date.localeCompare(a.date));
+      if(data.budgets) {
+        try {
+          budgets = typeof data.budgets === 'string' ? JSON.parse(data.budgets) : data.budgets;
+          localStorage.setItem('mf_budgets', JSON.stringify(budgets));
+        } catch(e) {}
+      }
+      save(); renderAll(); renderList();
+      // โหลดหนี้จาก Sheet ด้วย
+      if(data.debts && Array.isArray(data.debts)){
+        debts = data.debts;
+        saveDebts();
+        renderDebtList();
+        renderHomeDebt();
+      }
+    } else if(Array.isArray(data)){
+      // backward compat: old GAS returns array directly
+      transactions = data.map(r => ({
+        id: String(r.id), date: normDate(r.date), type: r.type,
+        amount: parseFloat(r.amount), desc: r.desc, cat: r.cat
+      })).filter(r => r.id && r.date && r.amount);
+      transactions.sort((a,b) => b.date.localeCompare(a.date));
+      save(); renderAll(); renderList();
+    }
+    document.getElementById('sync-status').textContent = '✅ ซิงค์แล้ว';
+    document.getElementById('sync-status').className = 'status-ok';
+  } catch(e){
+    document.getElementById('sync-status').textContent = '❌ ซิงค์ไม่ได้';
+    document.getElementById('sync-status').className = 'status-err';
+  }
+}
+
+// RENDER
+function fmt(n){ return '฿' + n.toLocaleString('th-TH', {minimumFractionDigits:0, maximumFractionDigits:2}); }
+
+function getFilterMonth(){
+  const mEl = document.getElementById('filter-month-m');
+  const yEl = document.getElementById('filter-month-y');
+  if(!mEl || !yEl) return curMonth;
+  return `${yEl.value}-${mEl.value}`;
+}
+
+function renderAll(){
+  // refresh home panel whenever data changes
+  const homePanel = document.getElementById('panel-home');
+  if(homePanel && homePanel.classList.contains('active')){
+    renderHome();
+  }
+}
+
+const catEmoji = {
+  'อาหาร':'🍜','เดินทาง':'🚗','ที่พัก':'🏠','สุขภาพ':'💊',
+  'ช้อปปิ้ง':'🛍️','บันเทิง':'🎮','เงินเดือน':'💼','รายได้อื่น':'💰','อื่นๆ':'📦'
+};
+
+function renderList(){
+  const m = getFilterMonth();
+  renderAll();
+  const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+  let filtered = transactions.filter(t => !m || normDate(t.date).startsWith(m));
+  if(query) {
+    filtered = filtered.filter(t =>
+      t.desc.toLowerCase().includes(query) ||
+      t.cat.toLowerCase().includes(query)
+    );
+  }
+  const el = document.getElementById('tx-list');
+  if(!filtered.length){
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🥚</div>${query ? 'ไม่พบรายการที่ค้นหา...' : 'ยังไม่มีรายการ... ขี้เกียจหาเงินเลย'}</div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(t => `
+    <div class="tx-item">
+      <div class="tx-icon tx-${t.type}">${catEmoji[t.cat]||'📦'}</div>
+      <div class="tx-info">
+        <div class="tx-desc">${t.desc}</div>
+        <div class="tx-meta">${formatDate(t.date)} · ${t.cat}</div>
+      </div>
+      <div class="tx-amount ${t.type}">${t.type==='income'?'+':'-'}${fmt(t.amount)}</div>
+      <button class="tx-del" onclick="openEditModal('${t.id}')" title="แก้ไข" style="color:var(--accent);">✏️</button>
+      <button class="tx-del" onclick="deleteTransaction('${t.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+function formatDate(d){
+  if(!d) return '';
+  // normalize first to get correct LOCAL date (fixes UTC+7 offset issue)
+  const datePart = normDate(d);
+  const dt = new Date(datePart + 'T00:00:00');
+  return dt.toLocaleDateString('th-TH', {day:'numeric', month:'short', year:'numeric'});
+}
+
+function normDate(d){
+  // Normalize any date string to YYYY-MM-DD using LOCAL time
+  if(!d) return '';
+  // Already YYYY-MM-DD
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  // ISO or full date string (e.g. "Tue Mar 31 2026 00:00:00 GMT+0700")
+  const dt = new Date(d);
+  if(!isNaN(dt)) {
+    return dt.getFullYear() + '-' +
+           String(dt.getMonth()+1).padStart(2,'0') + '-' +
+           String(dt.getDate()).padStart(2,'0');
+  }
+  return d;
+}
+
+function renderSummary(){
+  const monthSel = document.getElementById('summary-month-select');
+  const yearSel2 = document.getElementById('summary-year-select2');
+  const yearSel = document.getElementById('summary-year-select');
+  const thMonthNames = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  const thMonthShort = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+  // Init month dropdown
+  if(!monthSel.options.length){
+    thMonthNames.forEach((name, i) => {
+      const o = document.createElement('option');
+      o.value = String(i+1).padStart(2,'0');
+      o.textContent = name;
+      if(i === today.getMonth()) o.selected = true;
+      monthSel.appendChild(o);
+    });
+  }
+
+  // Init year dropdowns
+  if(!yearSel2.options.length){
+    for(let y=today.getFullYear()+2; y>=today.getFullYear()-3; y--){
+      const o = document.createElement('option');
+      o.value = y; o.textContent = y;
+      if(y === today.getFullYear()) o.selected = true;
+      yearSel2.appendChild(o);
+    }
+  }
+  if(!yearSel.options.length){
+    for(let y=today.getFullYear()+2; y>=today.getFullYear()-3; y--){
+      const o = document.createElement('option');
+      o.value = y; o.textContent = y;
+      if(y === today.getFullYear()) o.selected = true;
+      yearSel.appendChild(o);
+    }
+  }
+
+  // ---- MONTHLY DETAIL ----
+  const selMonth = `${yearSel2.value}-${monthSel.value}`;
+  const txsMonth = transactions.filter(t => t.date && normDate(t.date).startsWith(selMonth));
+  const mInc = txsMonth.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const mExp = txsMonth.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const mBal = mInc - mExp;
+  document.getElementById('month-detail-cards').innerHTML = `
+    <div class="card card-income"><div class="card-label">💚 รายรับ</div><div class="card-amount" style="color:var(--income)">${fmt(mInc)}</div></div>
+    <div class="card card-expense"><div class="card-label">❤️ รายจ่าย</div><div class="card-amount" style="color:var(--expense)">${fmt(mExp)}</div></div>
+    <div class="card card-balance"><div class="card-label">💜 คงเหลือ</div><div class="card-amount" style="color:${mBal>=0?'var(--income)':'var(--expense)'}">${fmt(mBal)}</div></div>
+  `;
+
+  // Category breakdown
+  const catTotals = {};
+  txsMonth.forEach(t => {
+    if(!catTotals[t.cat]) catTotals[t.cat] = {income:0, expense:0};
+    catTotals[t.cat][t.type] += t.amount;
+  });
+  const catEntries = Object.entries(catTotals).sort((a,b)=>(b[1].income+b[1].expense)-(a[1].income+a[1].expense));
+  const maxCat = Math.max(...catEntries.map(([,v])=>v.income+v.expense), 1);
+  document.getElementById('cat-breakdown').innerHTML = catEntries.length ? `
+    <div class="cat-breakdown-title">สัดส่วนตามหมวดหมู่</div>
+    ${catEntries.map(([cat, v]) => {
+      const total = v.income + v.expense;
+      const pct = total/maxCat*100;
+      const color = v.expense > v.income ? 'var(--expense)' : 'var(--income)';
+      return `<div class="cat-row">
+        <div class="cat-label">${catEmoji[cat]||'📦'} ${cat}</div>
+        <div class="cat-bar-bg"><div class="cat-bar-in" style="width:${pct}%;background:${color}"></div></div>
+        <div class="cat-amount" style="color:${color}">${fmt(total)}</div>
+      </div>`;
+    }).join('')}
+  ` : '';
+
+  // Render pie chart
+  const totalIncomeMonth = txsMonth.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  renderPieChart(catTotals, totalIncomeMonth);
+
+  // ---- YEARLY OVERVIEW ----
+  const selYear = parseInt(yearSel.value) || today.getFullYear();
+  document.getElementById('year-label').textContent = selYear;
+  const months = [];
+  let yInc=0, yExp=0;
+  for(let m=1;m<=12;m++){
+    const key = `${selYear}-${String(m).padStart(2,'0')}`;
+    const txs = transactions.filter(t => t.date && normDate(t.date).startsWith(key));
+    const inc = txs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+    const exp = txs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+    yInc += inc; yExp += exp;
+    months.push({ m, key, inc, exp, bal: inc-exp });
+  }
+  document.getElementById('year-income').textContent = fmt(yInc);
+  document.getElementById('year-expense').textContent = fmt(yExp);
+  const yBal = yInc - yExp;
+  document.getElementById('year-balance').textContent = fmt(yBal);
+  document.getElementById('year-balance').style.color = yBal>=0 ? 'var(--income)' : 'var(--expense)';
+
+  // Render bar chart
+  renderBarChart(months, thMonthShort);
+
+  const maxInc = Math.max(...months.map(m=>m.inc), 1);
+  const hasData = months.some(m=>m.inc>0||m.exp>0);
+  document.getElementById('monthly-summary').innerHTML = hasData
+    ? months.map(m => `
+      <div class="month-row" style="cursor:pointer" onclick="jumpToMonth('${String(m.m).padStart(2,'0')}','${selYear}')">
+        <div class="month-name">${thMonthShort[m.m-1]}</div>
+        <div class="month-bar-wrap">
+          <div class="month-bar-bg">
+            <div class="month-bar-in" style="width:${m.inc/maxInc*100}%;background:linear-gradient(90deg,var(--income),rgba(34,217,154,.4))"></div>
+          </div>
+        </div>
+        <div class="month-stats">
+          <div class="month-stat"><span class="label">รับ</span><span style="color:var(--income)">${fmt(m.inc)}</span></div>
+          <div class="month-stat"><span class="label">จ่าย</span><span style="color:var(--expense)">${fmt(m.exp)}</span></div>
+          <div class="month-stat"><span class="label">คงเหลือ</span><span style="color:${m.bal>=0?'var(--income)':'var(--expense)'}">${fmt(m.bal)}</span></div>
+        </div>
+      </div>
+    `).join('')
+    : '<div class="empty-state"><div class="empty-icon">🥚</div>ยังไม่มีข้อมูลในปีนี้... นอนก่อนนะ</div>';
+}
+
+// CHARTS
+let barChartInstance = null;
+let pieChartInstance = null;
+
+function renderBarChart(months, thMonthShort) {
+  const ctx = document.getElementById('bar-chart').getContext('2d');
+  if (barChartInstance) barChartInstance.destroy();
+  barChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: months.map(m => thMonthShort[m.m - 1]),
+      datasets: [
+        {
+          label: 'รายรับ',
+          data: months.map(m => m.inc),
+          backgroundColor: 'rgba(67,160,71,0.7)',
+          borderColor: 'rgba(67,160,71,1)',
+          borderWidth: 2,
+          borderRadius: 6,
+        },
+        {
+          label: 'รายจ่าย',
+          data: months.map(m => m.exp),
+          backgroundColor: 'rgba(229,57,53,0.7)',
+          borderColor: 'rgba(229,57,53,1)',
+          borderWidth: 2,
+          borderRadius: 6,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { font: { family: 'Sarabun', size: 12 }, color: document.body.classList.contains('dark-mode') ? '#f2f2f7' : '#4e3b00' }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => ' ' + ctx.dataset.label + ': ฿' + ctx.parsed.y.toLocaleString('th-TH')
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { font: { family: 'Sarabun', size: 11 }, color: document.body.classList.contains('dark-mode') ? '#aeaeb2' : '#9e8a3a' },
+          grid: { color: document.body.classList.contains('dark-mode') ? 'rgba(255,255,255,0.08)' : 'rgba(249,224,75,0.4)' }
+        },
+        y: {
+          ticks: {
+            font: { family: 'IBM Plex Mono', size: 10 }, color: document.body.classList.contains('dark-mode') ? '#aeaeb2' : '#9e8a3a',
+            callback: v => '฿' + (v >= 1000 ? (v/1000).toFixed(0)+'K' : v)
+          },
+          grid: { color: document.body.classList.contains('dark-mode') ? 'rgba(255,255,255,0.08)' : 'rgba(249,224,75,0.4)' }
+        }
+      }
+    }
+  });
+}
+
+function renderPieChart(catTotals, totalIncome) {
+  const expenseEntries = Object.entries(catTotals)
+    .filter(([, v]) => v.expense > 0)
+    .sort((a, b) => b[1].expense - a[1].expense);
+
+  const pieWrap = document.getElementById('pie-chart-wrap');
+  if (!expenseEntries.length) {
+    pieWrap.style.display = 'none';
+    if (pieChartInstance) { pieChartInstance.destroy(); pieChartInstance = null; }
+    return;
+  }
+  pieWrap.style.display = 'block';
+
+  const colors = [
+    '#f9a825','#e53935','#43a047','#1e88e5','#8e24aa',
+    '#00897b','#fb8c00','#6d4c41','#546e7a','#d81b60'
+  ];
+  const ctx = document.getElementById('pie-chart').getContext('2d');
+  if (pieChartInstance) pieChartInstance.destroy();
+  pieChartInstance = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: expenseEntries.map(([cat]) => cat),
+      datasets: [{
+        data: expenseEntries.map(([, v]) => v.expense),
+        backgroundColor: expenseEntries.map((_, i) => colors[i % colors.length]),
+        borderColor: document.body.classList.contains('dark-mode') ? '#2c2c2e' : '#fff',
+        borderWidth: 2,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '55%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            font: { family: 'Sarabun', size: 12 },
+            color: document.body.classList.contains('dark-mode') ? '#f2f2f7' : '#4e3b00',
+            padding: 12,
+            usePointStyle: true,
+            pointStyleWidth: 10,
+            generateLabels: (chart) => {
+              const isDark = document.body.classList.contains('dark-mode');
+              const base = totalIncome > 0 ? totalIncome : chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
+              return chart.data.labels.map((label, i) => ({
+                text: label + '  ' + Math.round(chart.data.datasets[0].data[i] / base * 100) + '%',
+                fillStyle: chart.data.datasets[0].backgroundColor[i],
+                strokeStyle: isDark ? '#2c2c2e' : '#fff',
+                fontColor: isDark ? '#f2f2f7' : '#4e3b00',
+                lineWidth: 2,
+                pointStyle: 'circle',
+                index: i
+              }));
+            }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const base = totalIncome > 0 ? totalIncome : ctx.dataset.data.reduce((a,b)=>a+b,0);
+              const pct = Math.round(ctx.parsed / base * 100);
+              return '  ' + ctx.label + ': ฿' + ctx.parsed.toLocaleString('th-TH') + ' (' + pct + '% ของรายรับ)';
+            }
+          }
+        },
+        datalabels: false
+      }
+    },
+    plugins: [{
+      id: 'pctLabels',
+      afterDatasetsDraw(chart) {
+        const { ctx: c2, data } = chart;
+        const expTotal = data.datasets[0].data.reduce((a,b)=>a+b,0);
+        const base = (totalIncome > 0) ? totalIncome : expTotal;
+        chart.getDatasetMeta(0).data.forEach((arc, i) => {
+          const pct = Math.round(data.datasets[0].data[i] / base * 100);
+          if (pct < 5) return; // skip tiny slices
+          const angle = (arc.startAngle + arc.endAngle) / 2;
+          const r = (arc.innerRadius + arc.outerRadius) / 2;
+          const x = arc.x + Math.cos(angle) * r;
+          const y = arc.y + Math.sin(angle) * r;
+          c2.save();
+          c2.fillStyle = '#fff';
+          c2.font = 'bold 12px IBM Plex Mono, monospace';
+          c2.textAlign = 'center';
+          c2.textBaseline = 'middle';
+          c2.shadowColor = 'rgba(0,0,0,0.3)';
+          c2.shadowBlur = 3;
+          c2.fillText(pct + '%', x, y);
+          c2.restore();
+        });
+      }
+    }]
+  });
+}
+
+
+
+// ===== BUDGET =====
+const BUDGET_CATS = ['อาหาร','เดินทาง','ที่พัก','สุขภาพ','ช้อปปิ้ง','บันเทิง','ลงทุน','อื่นๆ'];
+
+const BUDGET_CAT_ICONS = {อาหาร:'🍜',เดินทาง:'🚗',ที่พัก:'🏠',สุขภาพ:'💊',ช้อปปิ้ง:'🛍️',บันเทิง:'🎮',อื่นๆ:'📦',ลงทุน:'📈'};
+
+function getBudgetType(cat) {
+  return (budgets[cat] && budgets[cat].type) ? budgets[cat].type : 'thb';
+}
+function getBudgetVal(cat) {
+  if (!budgets[cat]) return 0;
+  return typeof budgets[cat] === 'object' ? (budgets[cat].amount || 0) : budgets[cat];
+}
+// Resolve budget to actual THB amount given income
+function getBudgetTHB(cat, income) {
+  if (!budgets[cat]) return 0;
+  const type = getBudgetType(cat);
+  const val = getBudgetVal(cat);
+  if (type === 'pct') return income > 0 ? income * val / 100 : 0;
+  return val;
+}
+
+function setBudgetType(cat, type) {
+  const curVal = getBudgetVal(cat);
+  const curType = getBudgetType(cat);
+  if (curType === type) return;
+  // read current input value before switching
+  const inp = document.getElementById('budget-' + cat);
+  const inputVal = inp ? (parseFloat(inp.value.replace(/,/g,'')) || curVal) : curVal;
+  budgets[cat] = { amount: inputVal, type };
+  localStorage.setItem('mf_budgets', JSON.stringify(budgets)); // save immediately
+  // update UI
+  const btnThb = document.getElementById('btype-thb-' + cat);
+  const btnPct = document.getElementById('btype-pct-' + cat);
+  const prefix = document.getElementById('bprefix-' + cat);
+  if (inp) {
+    inp.value = inputVal > 0 ? (type === 'pct' ? inputVal : inputVal.toLocaleString('th-TH')) : '';
+    inp.oninput = type === 'thb' ? function(){ formatAmountInput(this); } : null;
+  }
+  if (btnThb) btnThb.classList.toggle('active', type === 'thb');
+  if (btnPct) btnPct.classList.toggle('active', type === 'pct');
+  if (prefix) prefix.textContent = type === 'pct' ? '%' : '฿';
+}
+
+function loadBudgetInputs() {
+  const container = document.getElementById('budget-rows-container');
+  if (!container) return;
+  container.innerHTML = BUDGET_CATS.map(cat => {
+    const icon = BUDGET_CAT_ICONS[cat] || '📦';
+    const type = getBudgetType(cat);
+    const val = getBudgetVal(cat);
+    const displayVal = val > 0 ? (type === 'pct' ? val : val.toLocaleString('th-TH')) : '';
+    return `
+      <div class="budget-cat-row">
+        <span class="budget-cat-icon">${icon}</span>
+        <span class="budget-cat-name">${cat}</span>
+        <div class="budget-type-toggle">
+          <button class="budget-type-btn ${type==='thb'?'active':''}" id="btype-thb-${cat}" onclick="setBudgetType('${cat}','thb')">฿</button>
+          <button class="budget-type-btn ${type==='pct'?'active':''}" id="btype-pct-${cat}" onclick="setBudgetType('${cat}','pct')">%</button>
+        </div>
+        <div class="budget-input-wrap">
+          <span id="bprefix-${cat}" style="position:absolute;left:7px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text-muted);pointer-events:none;">${type==='pct'?'%':'฿'}</span>
+          <input class="budget-input" type="text" inputmode="decimal" id="budget-${cat}"
+            placeholder="0" value="${displayVal}"
+            oninput="${type==='thb'?'formatAmountInput(this)':''}">
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function saveBudgets() {
+  BUDGET_CATS.forEach(cat => {
+    const el = document.getElementById('budget-' + cat);
+    if (el) {
+      const raw = el.value.replace(/,/g,'');
+      const val = parseFloat(raw) || 0;
+      const type = getBudgetType(cat);
+      if (val > 0) budgets[cat] = { amount: val, type };
+      else delete budgets[cat];
+    }
+  });
+  localStorage.setItem('mf_budgets', JSON.stringify(budgets));
+  if (gasUrl) {
+    try {
+      await fetch(gasUrl, {
+        method: 'POST', mode: 'no-cors',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ action: 'saveBudget', budgets: JSON.stringify(budgets) })
+      });
+      toast('✅ บันทึกงบประมาณแล้ว');
+    } catch(e) {
+      toast('✅ บันทึกในเครื่องแล้ว (ซิงค์ไม่ได้)');
+    }
+  } else {
+    toast('✅ บันทึกงบประมาณแล้ว');
+  }
+  loadBudgetInputs();
+  renderHome();
+}
+
+// ===== QUICK ADD =====
+let qaState = {};
+
+function openQA(type, cat, icon, label) {
+  qaState = { type, cat, icon, label };
+  document.getElementById('qa-modal-title').textContent = icon + ' ' + label;
+  document.getElementById('qa-amount-input').value = '';
+  document.getElementById('qa-modal').classList.add('show');
+  setTimeout(() => document.getElementById('qa-amount-input').focus(), 80);
+}
+
+function closeQA() {
+  document.getElementById('qa-modal').classList.remove('show');
+}
+
+async function confirmQA() {
+  const raw = document.getElementById('qa-amount-input').value.replace(/,/g,'');
+  const amount = parseFloat(raw);
+  if (!amount || amount <= 0) {
+    document.getElementById('qa-amount-input').style.borderColor = 'var(--expense)';
+    setTimeout(() => document.getElementById('qa-amount-input').style.borderColor = '', 800);
+    return;
+  }
+  const now = new Date();
+  const date = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+  const tx = {
+    id: Date.now().toString(),
+    date, type: qaState.type,
+    amount, desc: qaState.label, cat: qaState.cat
+  };
+  transactions.unshift(tx);
+  save();
+  renderHome();
+  closeQA();
+  toast((qaState.type === 'income' ? '✅ รับเงิน ' : '✅ บันทึกรายจ่าย ') + qaState.icon + ' ฿' + amount.toLocaleString('th-TH'));
+  if (gasUrl) await pushToSheet(tx);
+}
+
+// ===== SPENDING BAR =====
+function renderSpendingBar(income, monthTxs) {
+  const card = document.getElementById('spending-card');
+  const sub  = document.getElementById('spending-bar-sub');
+
+  if (!income || income <= 0) {
+    sub.textContent = 'เดือนนี้ยังไม่มีรายรับ';
+    card.innerHTML = '<div class="spending-empty">ยังไม่มีข้อมูลรายรับ 🥚<br><small>เพิ่มรายรับก่อนเพื่อดู % การใช้จ่าย</small></div>';
+    return;
+  }
+
+  // group expenses by category
+  const expTxs = monthTxs.filter(t => t.type === 'expense');
+  const totalExp = expTxs.reduce((s,t) => s + t.amount, 0);
+  const totalPct = Math.min(Math.round(totalExp / income * 100), 999);
+  const remaining = income - totalExp;
+
+  sub.textContent = '';
+
+  // build category totals
+  const catMap = {};
+  expTxs.forEach(t => { catMap[t.cat] = (catMap[t.cat] || 0) + t.amount; });
+  const sorted = Object.entries(catMap).sort((a,b) => b[1]-a[1]);
+
+  const catColors = {
+    'อาหาร':     '#f9a825',
+    'เดินทาง':   '#1e88e5',
+    'ที่พัก':    '#43a047',
+    'สุขภาพ':   '#e53935',
+    'ช้อปปิ้ง':  '#8e24aa',
+    'บันเทิง':   '#00897b',
+    'เงินเดือน': '#43a047',
+    'รายได้อื่น':'#fb8c00',
+    'ลงทุน':    '#2e7d32',
+    'อื่นๆ':     '#6d4c41',
+  };
+  const catEmoji2 = {อาหาร:'🍜',เดินทาง:'🚗',ที่พัก:'🏠',สุขภาพ:'💊',ช้อปปิ้ง:'🛍️',บันเทิง:'🎮',เงินเดือน:'💼',รายได้อื่น:'💰',อื่นๆ:'📦',ลงทุน:'📈'};
+
+  const overBudget = totalExp > income;
+  const totalBarPct = Math.min(totalPct, 100);
+
+  let html = `
+    <div class="spending-total-bar-wrap">
+      <div class="spending-total-bar-fill ${overBudget ? 'over' : ''}" style="width:${totalBarPct}%"></div>
+    </div>
+    <div class="spending-total-label">
+      <span>${overBudget ? '⚠️ เกินรายรับ!' : '✅ ยังอยู่ในงบ'}</span>
+      <span style="color:${remaining>=0?'var(--income)':'var(--expense)'}; font-weight:600;">คงเหลือ ฿${Math.abs(remaining).toLocaleString('th-TH')}${remaining<0?' (ติดลบ)':''}</span>
+    </div>
+  `;
+
+  if (!sorted.length) {
+    html += '<div class="spending-empty">ยังไม่มีรายจ่ายเดือนนี้ 🎉</div>';
+  } else {
+    sorted.forEach(([cat, amt]) => {
+      const pct = Math.round(amt / income * 100);
+      const budget = getBudgetTHB(cat, income);
+      const budgetPct = budget > 0 ? Math.min(Math.round(amt / budget * 100), 100) : Math.min(pct, 100);
+      const isOver = budget > 0 && amt > budget;
+      const barColor = isOver ? 'var(--expense)' : (catColors[cat] || '#9e8a3a');
+      const emoji = catEmoji2[cat] || '📦';
+      const bType = getBudgetType(cat);
+      const bVal = getBudgetVal(cat);
+      // Always show budget as THB amount for clarity, add (X%) hint if set as %
+      const budgetDisplay = budget > 0
+        ? (budget >= 1000 ? '฿'+(budget/1000).toFixed(1).replace('.0','')+'K' : '฿'+budget)
+        : '';
+      const budgetHint = (budget > 0 && bType === 'pct') ? ' ('+bVal+'%)' : '';
+      const budgetLabel = budget > 0
+        ? `<span class="spending-cat-budget ${isOver ? 'spending-cat-over' : ''}" style="white-space:nowrap;">/${budgetDisplay}${budgetHint}</span>`
+        : '';
+      html += `
+        <div class="spending-cat-row">
+          <span class="spending-cat-icon">${emoji}</span>
+          <span class="spending-cat-label">${cat}</span>
+          <div class="spending-cat-bar-bg">
+            <div class="spending-cat-bar-fill" style="width:${budget>0?budgetPct:Math.min(pct,100)}%;background:${barColor}"></div>
+          </div>
+          <span class="spending-cat-pct ${isOver ? 'spending-cat-over' : ''}">${budget>0 ? budgetPct+'%' : pct+'%'}</span>
+          <span class="spending-cat-amt ${isOver ? 'spending-cat-over' : ''}" style="white-space:nowrap;">฿${amt.toLocaleString('th-TH')}${budgetLabel}</span>
+        </div>`;
+    });
+  }
+
+  // summary line bottom-right
+  html += `<div style="text-align:right; margin-top:10px; font-size:12px; color:var(--text-muted);">
+    ใช้ไปแล้ว ฿${totalExp.toLocaleString('th-TH')} จาก ฿${income.toLocaleString('th-TH')} (${totalPct}%)
+  </div>`;
+
+  card.innerHTML = html;
+}
+
+
+// EDIT MODAL
+let editingId = null;
+let editType = 'expense';
+
+function openEditModal(id) {
+  const t = transactions.find(tx => tx.id === id);
+  if(!t) return;
+  editingId = id;
+  editType = t.type;
+
+  // Populate day dropdown if empty
+  const dayEl = document.getElementById('edit-day');
+  if(!dayEl.options.length) {
+    for(let d=1;d<=31;d++){
+      const o = document.createElement('option');
+      o.value = String(d).padStart(2,'0');
+      o.textContent = d;
+      dayEl.appendChild(o);
+    }
+  }
+  // Populate year dropdown if empty
+  const yearEl = document.getElementById('edit-year');
+  if(!yearEl.options.length) {
+    for(let y=today.getFullYear()+2; y>=today.getFullYear()-10; y--){
+      const o = document.createElement('option');
+      o.value = y; o.textContent = y;
+      yearEl.appendChild(o);
+    }
+  }
+
+  const [yr, mo, dy] = normDate(t.date).split('-');
+  document.getElementById('edit-day').value = dy;
+  document.getElementById('edit-month').value = mo;
+  document.getElementById('edit-year').value = yr;
+  document.getElementById('edit-desc').value = t.desc;
+  document.getElementById('edit-amount').value = t.amount.toLocaleString('th-TH');
+  document.getElementById('edit-cat').value = t.cat;
+  setEditType(t.type);
+
+  const modal = document.getElementById('edit-modal');
+  modal.style.display = 'flex';
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').style.display = 'none';
+  editingId = null;
+}
+
+function setEditType(t) {
+  editType = t;
+  document.getElementById('edit-btn-income').classList.toggle('active', t==='income');
+  document.getElementById('edit-btn-expense').classList.toggle('active', t==='expense');
+}
+
+async function saveEdit() {
+  const rawAmount = document.getElementById('edit-amount').value.replace(/,/g,'');
+  const amount = parseFloat(rawAmount);
+  if(!amount || amount <= 0) { toast('⚠️ กรุณากรอกจำนวนเงิน'); return; }
+  const day   = document.getElementById('edit-day').value;
+  const month = document.getElementById('edit-month').value;
+  const year  = document.getElementById('edit-year').value;
+  const desc  = document.getElementById('edit-desc').value.trim();
+  const cat   = document.getElementById('edit-cat').value;
+  const date  = `${year}-${month}-${day}`;
+
+  const idx = transactions.findIndex(tx => tx.id === editingId);
+  if(idx === -1) return;
+
+  const updatedTx = { ...transactions[idx], type: editType, amount, desc: desc || cat, cat, date };
+  transactions[idx] = updatedTx;
+  transactions.sort((a,b) => b.date.localeCompare(a.date));
+  save();
+  renderAll();
+  renderList();
+  closeEditModal();
+  toast('✅ แก้ไขรายการแล้ว');
+
+  // ✅ sync ไป Google Sheet: ลบอันเก่า แล้ว add อันใหม่ที่แก้แล้ว
+  if(gasUrl){
+    await deleteFromSheet(updatedTx.id);
+    await pushToSheet(updatedTx);
+  }
+}
+
+// Close modal on backdrop click
+document.getElementById('edit-modal').addEventListener('click', function(e) {
+  if(e.target === this) closeEditModal();
+});
+
+// TOGGLE CHARTS
+const chartVisible = { bar: true, pie: true };
+function toggleChart(type) {
+  chartVisible[type] = !chartVisible[type];
+  const body = document.getElementById(type + '-chart-body');
+  const btn  = document.getElementById('btn-toggle-' + type);
+  if (chartVisible[type]) {
+    body.style.display = 'block';
+    btn.textContent = 'ซ่อน';
+  } else {
+    body.style.display = 'none';
+    btn.textContent = 'แสดง';
+  }
+}
+
+function jumpToMonth(month, year){
+  document.getElementById('summary-month-select').value = month;
+  document.getElementById('summary-year-select2').value = year;
+  renderSummary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// COPY SCRIPT
+function copyScript(){
+  const el = document.getElementById('gas-code');
+  const code = el.innerText.replace('คัดลอก','').trim();
+  navigator.clipboard.writeText(code).then(()=>toast('✅ คัดลอกโค้ดแล้ว!'));
+}
+
+// FORMAT AMOUNT WITH COMMA
+function formatAmountInput(el){
+  let val = el.value.replace(/[^0-9.]/g,'');
+  // allow only one decimal point
+  const parts = val.split('.');
+  if(parts.length > 2) val = parts[0]+'.'+parts.slice(1).join('');
+  const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  el.value = parts.length === 2 ? intPart + '.' + parts[1] : intPart;
+}
+
+// RESET DATA
+async function resetData(){
+  if(transactions.length === 0){ toast('⚠️ ไม่มีข้อมูลที่จะล้าง'); return; }
+  if(!confirm('⚠️ ล้างข้อมูล?\n\n- ข้อมูลทุก browser จะถูกล้าง\n- ข้อมูลเก่าจะถูกย้ายไปเก็บใน Sheet "Archive"\n- เริ่มนับใหม่ได้เลย')) return;
+
+  // ส่งคำสั่ง archive + ล้าง ไปที่ Sheet ก่อน พร้อมข้อมูล transactions ทั้งหมด
+  if(gasUrl){
+    try {
+      toast('🔄 กำลังย้ายข้อมูลไป Archive...');
+      await fetch(gasUrl, {
+        method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          action: 'reset',
+          message: '🗑️ ล้างข้อมูลทั้งหมด',
+          date: new Date().toLocaleString('th-TH'),
+          transactions: transactions   // ← ส่งข้อมูลทั้งหมดไปให้ GAS archive ก่อน
+        })
+      });
+      // รอ 1 วินาที ให้ GAS ประมวลผลก่อน
+      await new Promise(r => setTimeout(r, 1000));
+    } catch(e){
+      console.error('reset error:', e);
+    }
+  }
+
+  // ล้าง local
+  transactions = [];
+  localStorage.removeItem('mf_txs');
+  save();
+  renderAll();
+  renderList();
+  toast('📦 ล้างข้อมูลเรียบร้อยแล้ว (Archive แล้ว)');
+}
+
+// ============================================================
+// DEBT SYSTEM
+// ============================================================
+function saveDebts(){
+  localStorage.setItem('mf_debts', JSON.stringify(debts));
+}
+
+async function pushDebtToSheet(debt, action){
+  if(!gasUrl) return;
+  try {
+    await fetch(gasUrl, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ action, ...debt })
+    });
+  } catch(e){}
+}
+
+function openDebtModal(id){
+  editingDebtId = id || null;
+  document.getElementById('debt-modal-title').textContent = id ? '✏️ แก้ไขรายการหนี้' : '💳 เพิ่มรายการหนี้';
+  if(id){
+    const d = debts.find(x=>x.id===id);
+    if(!d) return;
+    document.getElementById('debt-name').value = d.name;
+    document.getElementById('debt-lender').value = d.lender || '';
+    document.getElementById('debt-total').value = d.total.toLocaleString('th-TH');
+    document.getElementById('debt-paid-amt').value = d.paid.toLocaleString('th-TH');
+    document.getElementById('debt-rate').value = d.rate || '';
+    document.getElementById('debt-due').value = d.due || '';
+    document.getElementById('debt-note').value = d.note || '';
+  } else {
+    document.getElementById('debt-name').value = '';
+    document.getElementById('debt-lender').value = '';
+    document.getElementById('debt-total').value = '';
+    document.getElementById('debt-paid-amt').value = '';
+    document.getElementById('debt-rate').value = '';
+    document.getElementById('debt-due').value = '';
+    document.getElementById('debt-note').value = '';
+  }
+  document.getElementById('debt-modal').classList.add('show');
+}
+
+function closeDebtModal(){
+  document.getElementById('debt-modal').classList.remove('show');
+  editingDebtId = null;
+}
+
+async function saveDebt(){
+  const name = document.getElementById('debt-name').value.trim();
+  if(!name){ toast('⚠️ กรุณากรอกชื่อหนี้'); return; }
+  const total = parseFloat(document.getElementById('debt-total').value.replace(/,/g,''));
+  if(!total || total <= 0){ toast('⚠️ กรุณากรอกยอดหนี้'); return; }
+  const paid = parseFloat(document.getElementById('debt-paid-amt').value.replace(/,/g,'')) || 0;
+  const rate  = parseFloat(document.getElementById('debt-rate').value.replace(/,/g,'')) || 0;
+  const due   = document.getElementById('debt-due').value;
+  const lender = document.getElementById('debt-lender').value.trim();
+  const note   = document.getElementById('debt-note').value.trim();
+
+  if(editingDebtId){
+    const idx = debts.findIndex(x=>x.id===editingDebtId);
+    if(idx !== -1){
+      debts[idx] = { ...debts[idx], name, lender, total, paid, rate, due, note };
+      if(gasUrl) await pushDebtToSheet(debts[idx], 'debt_update');
+    }
+    toast('✅ แก้ไขรายการหนี้แล้ว');
+  } else {
+    const debt = {
+      id: Date.now().toString(),
+      name, lender, total, paid, rate, due, note,
+      createdAt: new Date().toISOString().slice(0,10),
+      history: []
+    };
+    debts.unshift(debt);
+    if(gasUrl) await pushDebtToSheet(debt, 'debt_add');
+    toast('✅ เพิ่มรายการหนี้แล้ว');
+  }
+  saveDebts();
+  closeDebtModal();
+  renderDebtList();
+  renderHomeDebt();
+}
+
+async function deleteDebt(id){
+  if(!confirm('ลบรายการหนี้นี้?')) return;
+  debts = debts.filter(x=>x.id!==id);
+  saveDebts();
+  if(gasUrl) await pushDebtToSheet({id}, 'debt_delete');
+  renderDebtList();
+  renderHomeDebt();
+  toast('🗑️ ลบรายการหนี้แล้ว');
+}
+
+function openDebtPayModal(id){
+  payingDebtId = id;
+  const d = debts.find(x=>x.id===id);
+  if(!d) return;
+  const remain = d.total - d.paid;
+  document.getElementById('debt-pay-info').innerHTML =
+    `<b>${d.name}</b><br>ยอดหนี้ทั้งหมด: <b>฿${d.total.toLocaleString('th-TH')}</b> &nbsp;|&nbsp; ชำระไปแล้ว: <b>฿${d.paid.toLocaleString('th-TH')}</b><br>คงเหลือ: <b style="color:var(--expense)">฿${remain.toLocaleString('th-TH')}</b>`;
+  document.getElementById('debt-pay-amount').value = '';
+  document.getElementById('debt-pay-note').value = '';
+  document.getElementById('debt-pay-modal').classList.add('show');
+}
+
+function closeDebtPayModal(){
+  document.getElementById('debt-pay-modal').classList.remove('show');
+  payingDebtId = null;
+}
+
+async function confirmDebtPay(){
+  const amount = parseFloat(document.getElementById('debt-pay-amount').value.replace(/,/g,''));
+  if(!amount || amount <= 0){ toast('⚠️ กรุณากรอกจำนวนเงิน'); return; }
+  const note = document.getElementById('debt-pay-note').value.trim();
+  const idx = debts.findIndex(x=>x.id===payingDebtId);
+  if(idx === -1) return;
+  const d = debts[idx];
+  const remain = d.total - d.paid;
+  const actualPay = Math.min(amount, remain);
+  d.paid = Math.min(d.paid + actualPay, d.total);
+  d.history = d.history || [];
+  d.history.push({ date: new Date().toISOString().slice(0,10), amount: actualPay, note });
+  saveDebts();
+  if(gasUrl) await pushDebtToSheet(d, 'debt_update');
+  closeDebtPayModal();
+  renderDebtList();
+  renderHomeDebt();
+  if(d.paid >= d.total){
+    toast('🎉 ชำระหนี้ครบแล้ว! ยินดีด้วย!');
+  } else {
+    toast(`✅ บันทึกการชำระ ฿${actualPay.toLocaleString('th-TH')} แล้ว`);
+  }
+}
+
+function renderDebtList(){
+  const container = document.getElementById('debt-list');
+  if(!debts.length){
+    document.getElementById('debt-summary-card').style.display = 'none';
+    container.innerHTML = `<div class="debt-empty"><div class="debt-empty-icon">🎉</div><div>ไม่มีหนี้สินในระบบ</div><div style="font-size:12px;margin-top:6px;color:var(--text-muted);">กดปุ่ม "+ เพิ่มหนี้" เพื่อเริ่มติดตาม</div></div>`;
+    return;
+  }
+
+  // update summary
+  const active = debts.filter(d=>d.paid < d.total);
+  const paid   = debts.filter(d=>d.paid >= d.total);
+  const totalRemain = active.reduce((s,d)=>s+(d.total-d.paid),0);
+  document.getElementById('debt-summary-card').style.display = 'block';
+  document.getElementById('debt-total-amount').textContent = '฿'+totalRemain.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('debt-active-count').textContent = active.length;
+  document.getElementById('debt-paid-count').textContent   = paid.length;
+
+  const today = new Date().toISOString().slice(0,10);
+  const thDate = (str) => {
+    if(!str) return '';
+    const [y,m,d] = str.split('-');
+    const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    return `${parseInt(d)} ${months[parseInt(m)-1]} ${parseInt(y)+543}`;
+  };
+
+  container.innerHTML = debts.map(d=>{
+    const remain = d.total - d.paid;
+    const pct = Math.round((d.paid/d.total)*100);
+    const isPaid = d.paid >= d.total;
+    const isOverdue = d.due && d.due < today && !isPaid;
+
+    let dueMeta = '';
+    if(d.due){
+      dueMeta = `<span class="debt-meta-tag ${isOverdue?'debt-tag-due':'debt-tag-ok'}">${isOverdue?'⚠️ เลยกำหนด':'📅 ครบ '} ${thDate(d.due)}</span>`;
+    }
+    let rateMeta = d.rate ? `<span class="debt-meta-tag debt-tag-rate">💹 ${d.rate}% ต่อปี</span>` : '';
+
+    return `
+    <div class="debt-card ${isPaid?'paid':''}">
+      <div class="debt-card-header">
+        <div>
+          <div class="debt-card-name">${d.name} <span class="debt-status-badge ${isPaid?'badge-paid':'badge-active'}">${isPaid?'✅ ชำระแล้ว':'⏳ ค้างชำระ'}</span></div>
+          <div class="debt-card-lender">${d.lender ? '🏦 '+d.lender : ''}</div>
+        </div>
+        <div class="debt-card-amount">${isPaid?'✅':'฿'+remain.toLocaleString('th-TH')}</div>
+      </div>
+      <div class="debt-progress-bar-bg">
+        <div class="debt-progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="debt-progress-labels">
+        <span>ชำระแล้ว ฿${d.paid.toLocaleString('th-TH')} (${pct}%)</span>
+        <span>รวม ฿${d.total.toLocaleString('th-TH')}</span>
+      </div>
+      ${(dueMeta||rateMeta)?`<div class="debt-card-meta">${dueMeta}${rateMeta}</div>`:''}
+      ${d.note?`<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">📝 ${d.note}</div>`:''}
+      <div class="debt-card-actions">
+        ${!isPaid?`<button class="btn-debt-pay" onclick="openDebtPayModal('${d.id}')">💰 บันทึกชำระ</button>`:''}
+        <button class="btn-debt-edit" onclick="openDebtModal('${d.id}')">✏️</button>
+        <button class="btn-debt-delete" onclick="deleteDebt('${d.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHomeDebt(){
+  const homeDebtEl = document.getElementById('home-debt-section');
+  if(!homeDebtEl) return;
+  const active = debts.filter(d=>d.paid < d.total);
+  if(!active.length){
+    homeDebtEl.style.display = 'none';
+    return;
+  }
+  homeDebtEl.style.display = 'block';
+  const totalRemain = active.reduce((s,d)=>s+(d.total-d.paid),0);
+  const rows = active.slice(0,3).map(d=>{
+    const remain = d.total - d.paid;
+    const pct = Math.min(100, Math.round((d.paid / d.total) * 100));
+    return `
+    <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <span style="font-size:13px;font-weight:700;color:var(--text);">💳 ${d.name}</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--expense);">฿${remain.toLocaleString('th-TH')}</span>
+      </div>
+      <div style="height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:3px;">
+        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--income),var(--accent));border-radius:4px;transition:width .5s ease;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;">
+        <span>ชำระแล้ว ${pct}%</span>
+        <span>รวม ฿${d.total.toLocaleString('th-TH')}</span>
+      </div>
+    </div>`;
+  }).join('');
+  const more = active.length > 3 ? `<div style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:6px;">+${active.length-3} รายการอื่น</div>` : '';
+  homeDebtEl.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">💳 หนี้คงค้าง</div>
+      <a href="#" onclick="switchTab('debt');return false;" style="font-size:12px;color:var(--expense);font-weight:700;text-decoration:none;">จัดการ →</a>
+    </div>
+    <div style="background:var(--card-bg);border:2px solid var(--border);border-radius:14px;padding:12px;box-shadow:2px 2px 0px var(--egg-shadow);">
+      ${rows}${more}
+      <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-size:13px;">
+        <span style="font-weight:700;color:var(--text);">รวมหนี้คงค้าง</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--expense);">฿${totalRemain.toLocaleString('th-TH')}</span>
+      </div>
+    </div>`;
+}
+
+// Init debt
+renderDebtList();
+// ============================================================
+// END DEBT SYSTEM
+// ============================================================
+
+// DARK MODE
+function toggleDarkMode(on) {
+  document.body.classList.toggle('dark-mode', on);
+  localStorage.setItem('mf_dark', on ? '1' : '0');
+  const slider = document.getElementById('dark-mode-slider');
+  const knob = slider.querySelector('span');
+  if (on) {
+    slider.style.background = 'var(--egg-shadow)';
+    knob.style.transform = 'translateX(22px)';
+  } else {
+    slider.style.background = '#ccc';
+    knob.style.transform = 'translateX(0)';
+  }
+}
+
+// HIDE BALANCE
+let balanceHidden = localStorage.getItem('mf_hide_bal') === '1';
+
+function applyHideBalance() {
+  const els = ['home-balance','home-income','home-expense'];
+  els.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('balance-hidden', balanceHidden);
+  });
+  const btn = document.getElementById('hide-balance-btn');
+  if (btn) btn.textContent = balanceHidden ? '🙈' : '👁';
+  // sync settings toggle
+  const tog = document.getElementById('hide-balance-toggle');
+  const slider = document.getElementById('hide-balance-slider');
+  if (tog) tog.checked = balanceHidden;
+  if (slider) {
+    const knob = slider.querySelector('span');
+    if (balanceHidden) {
+      slider.style.background = 'var(--egg-shadow)';
+      knob.style.transform = 'translateX(22px)';
+    } else {
+      slider.style.background = '#ccc';
+      knob.style.transform = 'translateX(0)';
+    }
+  }
+}
+
+function toggleHideBalance() {
+  balanceHidden = !balanceHidden;
+  localStorage.setItem('mf_hide_bal', balanceHidden ? '1' : '0');
+  applyHideBalance();
+}
+
+function setHideBalance(on) {
+  balanceHidden = on;
+  localStorage.setItem('mf_hide_bal', on ? '1' : '0');
+  applyHideBalance();
+}
+
+// INIT dark mode + hide balance from localStorage
+(function(){
+  const dark = localStorage.getItem('mf_dark') === '1';
+  if (dark) {
+    document.body.classList.add('dark-mode');
+    setTimeout(() => {
+      const tog = document.getElementById('dark-mode-toggle');
+      if (tog) tog.checked = true;
+      const slider = document.getElementById('dark-mode-slider');
+      if (slider) {
+        slider.style.background = 'var(--egg-shadow)';
+        const knob = slider.querySelector('span');
+        if (knob) knob.style.transform = 'translateX(22px)';
+      }
+    }, 100);
+  }
+  setTimeout(applyHideBalance, 150);
+})();
+
+// TOGGLE VISIBILITY
+function toggleVis(id, btn){
+  const el = document.getElementById(id);
+  if(el.type === 'password'){
+    el.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    el.type = 'password';
+    btn.textContent = '👁';
+  }
+}
+
+// TOAST
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
